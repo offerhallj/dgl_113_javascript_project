@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 Comox Valley Band &amp; Choir Festival | Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marmelad&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Farro:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="content">
+            <div class="container">
+                <div class="branding">
+                    <img src="images/logo.svg" width="50" alt="logo">
+                    <span>2025 Comox Valley<span>Band &amp; Choir Festival</span></span>
+                </div>
+                <a id="hamburger-icon" onclick="showNav()"><i class="fa fa-bars"></i></a> 
+                <a id="x-icon" class="hidden" onclick="closeNav()"><i class="fa fa-times"></i></a> 
+            </div> 
+            <nav id="nav-container">
+                <ul>
+                    <li class="nav-link">
+                        <a href="index.html">Home</a>
+                        <ul class="submenu">
+                            <li><a href="index.html#intro">Welcome</a></li>
+                            <li><a href="index.html#adjudicators">Adjudicators</a></li>
+                            <li><a href="index.html#schedule">Schedule</a></li>
+                            <li><a href="index.html#acknowledgements">Acknowledgements</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-link">
+                        <a href="adjudicators.html">Adjudicators</a>
+                        <ul class="submenu">
+                            <li><a href="adjudicators.html#scott-leithead">Scott Leithead</a></li>
+                            <li><a href="adjudicators.html#wendy-zander">Dr. Wendy Zander</a></li>
+                            <li><a href="adjudicators.html#kathie-van-lare">Kathie Van Lare</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="video-container">
+                <video src="videos/b_roll.mp4" poster="images/poster.jpg" title="Band and Orchestral B-Roll" autoplay muted loop ></video>
+            </div>
+            <h1><span>2025</span><span>Comox Valley</span><span>Band &amp; Choir</span><span>Festival</span></h1>
+        </section>
+        <section class="intro">
+            <div class="content">
+                <div class="scroll-to" id="intro"></div>
+                <h2>Welcome!</h2>
+                <p>On behalf of School District No. 71 (Comox Valley), welcome to the Comox Valley Concert Band & Concert Choir Festival.</p>
+                <p>We are excited to be hosting the 32nd annual Comox Valley Concert Choir and Concert Band Festival. With dedication to and passion for the love of concert music, our teachers and students have worked hard in preparation to share their music. As Roy Ayers reminds us, "The true beauty of music is that it connects people. It carries a message, and we, the musicians, are the messengers."</p>
+                <p>It is our hope that the knowledge you gain here will enlighten and inspire you as you continue your musical journey. We hope you enjoy your festival experience!</p>
+                <p class="sign-off">Jennifer Riley<span>Fine Arts Lead Teacher</span></p>
+            </div>
+        </section>
+        <section class="adjudicators">
+            <!-- i'm using these IDs to scroll to this section of the page. However, because of the height of the header, if I apply to ID to the heading the text of the heading would be covered by the header. I could fix this with javascript but this seemed like a simpler solution which didn't necessitate doing anything outside of what we've learned in class. -->
+            <div class="content">
+                <div class="scroll-to" id="adjudicators"></div>
+                <h2>Meet the Adjudicators</h2>
+                <ul>
+                    <li>
+                        <a href="adjudicators.html#scott-leithead">
+                            <img src="images/scott-leithead.jpg" width="200" alt="Scott Leithead">
+                            <span>Scott Leithead<span>Concert Choir Adjudicator</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="adjudicators.html#wendy-zander">
+                            <img src="images/wendy-zander.jpg" width="200" alt="Dr. Wendy Zander">
+                            <span>Dr. Wendy Zander <span>Concert Band Adjudicator</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="adjudicators.html#kathie-van-lare">
+                            <img src="images/kathie-van-lare.jpg" width="200" alt="Kathie Van Lare">
+                            <span>Kathie Van Lare<span>Concert Band Adjudicator</span></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section class="schedule">
+            <div class="scroll-to" id="schedule"></div>
+            <h2>Schedule</h2>
+            <table>
+                <caption>Concert Choir Festival - Monday November 17, 2025</caption>
+                <thead>
+                    <tr>
+                        <th>Warm Up</th>
+                        <th>Performance</th>
+                        <th>#'s</th>
+                        <th>School</th>
+                        <th>City</th>
+                        <th>Teacher</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>8:30</td>
+                        <td>9-9:55</td>
+                        <td>21</td>
+                        <td>Isfeld</td>
+                        <td>Courtenay</td>
+                        <td>Jen Riley</td>
+                    </tr>
+                    <tr>
+                        <td>9:30</td>
+                        <td>10-10:55</td>
+                        <td>20</td>
+                        <td>Highland</td>
+                        <td>Comox</td>
+                        <td>Carly Swain</td>
+                    </tr>
+                    <tr>
+                        <td>10:30</td>
+                        <td>11-11:55</td>
+                        <td>40</td>
+                        <td>Cedar High Middle School</td>
+                        <td>Victoria</td>
+                        <td>Melissa McKnight</td>
+                    </tr>
+                    <tr>
+                        <td>11:45</td>
+                        <td>12:15-1:10</td>
+                        <td>25</td>
+                        <td>Bella Voce Concert Choir</td>
+                        <td>Victoria</td>
+                        <td>Tina Horwood / Melissa McKnight</td>
+                    </tr>
+                    <tr>
+                        <td>12:45</td>
+                        <td>1:15-2:10</td>
+                        <td>50</td>
+                        <td>Belmont Concert Choir</td>
+                        <td>Victoria</td>
+                        <td>Glynis Dawson</td>
+                    </tr>
+                    <tr>
+                        <td>1:45</td>
+                        <td>2:15-3:10</td>
+                        <td>30</td>
+                        <td>Jazz Wave</td>
+                        <td>Victoria</td>
+                        <td>Tina Horwood</td>
+                    </tr>
+                    <tr>
+                        <td>2:45</td>
+                        <td>3:15-4:10</td>
+                        <td>15</td>
+                        <td>EMCS</td>
+                        <td>Langley</td>
+                        <td>Alice Maundrell</td>
+                    </tr>
+                    <tr>
+                        <td>3:45</td>
+                        <td>4:15-5:10</td>
+                        <td>50+</td>
+                        <td>Royal Bay Concert Choir</td>
+                        <td>Victoria</td>
+                        <td>Karen Snowsell</td>
+                    </tr>
+                </tbody>
+            </table>
+             <table>
+                <caption>Concert Band Festival - Tuesday, November 18, 2025 &hyphen; Sid Williams Theatre</caption>
+                <thead>
+                    <tr>
+                        <th>Warm Up</th>
+                        <th>Performance</th>
+                        <th>#'s</th>
+                        <th>School</th>
+                        <th>City</th>
+                        <th>Teacher</th>
+                    </tr>
+                </thead>
+                <tr>
+                    <td>8:00 am</td>
+                    <td>8:30-9:30</td>
+                    <td>25</td>
+                    <td>EMCS Concert Band</td>
+                    <td>Sooke</td>
+                    <td>Alice Maundrell</td>
+                </tr>
+                <tr>
+                    <td>9:00 am</td>
+                    <td>9:30-10:30</td>
+                    <td>25</td>
+                    <td>Belmont Jr. Concert Band</td>
+                    <td>Victoria</td>
+                    <td>Izzy Spencer</td>
+                </tr>
+                <tr>
+                    <td>10:00 am</td>
+                    <td>10:30-11:30</td>
+                    <td>20</td>
+                    <td>NDSS Senior Concert Band</td>
+                    <td>Nanaimo</td>
+                    <td>Sherilene Quezada & Michael MacKinnon</td>
+                </tr>
+                <tr>
+                    <td>11:00 am</td>
+                    <td>11:30-12:30</td>
+                    <td>30</td>
+                    <td>NDSS Junior Concert Band</td>
+                    <td>Nanaimo</td>
+                    <td>Sherilene Quezada & Michael MacKinnon</td>
+                </tr>
+                <tr>
+                    <td>12:00 pm</td>
+                    <td>12:30-1:30</td>
+                    <td>35</td>
+                    <td>Belmont Sr. Concert Band</td>
+                    <td>Victoria</td>
+                    <td>Izzy Spencer</td>
+                </tr>
+                <tr>
+                    <td>1:00 pm</td>
+                    <td>1:30-2:30</td>
+                    <td>40</td>
+                    <td>Royal Bay Secondary 9/10 Concert Band</td>
+                    <td>Victoria</td>
+                    <td>Glenn Whitney</td>
+                </tr>
+                <tr>
+                    <td>2:00 pm</td>
+                    <td>2:30-3:30</td>
+                    <td>34</td>
+                    <td>Highland Sr. Concert Band</td>
+                    <td>Comox Valley</td>
+                    <td>Carly Swain</td>
+                </tr>
+                <tr>
+                    <td>3:00 pm</td>
+                    <td>3:30-4:30</td>
+                    <td>38</td>
+                    <td>Royal Bay Secondary Senior Concert Band</td>
+                    <td>Victoria</td>
+                    <td>Glenn Whitney</td>
+                </tr>
+            </table>
+            <table>
+                <caption>Concert Band Festival - Wednesday, November 19, 2025 - Sid Williams Theatre</caption>
+                <thead>
+                    <tr>
+                        <th>Warm Up</th>
+                        <th>Performance</th>
+                        <th>#'s</th>
+                        <th>School</th>
+                        <th>City</th>
+                        <th>Teacher</th>
+                    </tr>
+                </thead>
+                <tr>
+                    <td>8:30 am</td>
+                    <td>9:00-10:00</td>
+                    <td>40</td>
+                    <td>Mark Isfeld Sr. Concert Band</td>
+                    <td>Comox Valley</td>
+                    <td>Linsay Duncan</td>
+                </tr>
+                <tr>
+                    <td>9:30 am</td>
+                    <td>10:00-11:00</td>
+                    <td>50+</td>
+                    <td>GP Vanier Jr. Concert Band</td>
+                    <td>Comox Valley</td>
+                    <td>Regan Livingstone</td>
+                </tr>
+                <tr>
+                    <td>10:30 am</td>
+                    <td>11:00-12:00</td>
+                    <td>?</td>
+                    <td>Highland Junior Concert Band</td>
+                    <td>Comox Valley</td>
+                    <td>Carly Swain</td>
+                </tr>
+                <tr>
+                    <td>11:30 am</td>
+                    <td>12:00-1:00</td>
+                    <td>50</td>
+                    <td>GP Vanier Sr. Concert Band</td>
+                    <td>Comox Valley</td>
+                    <td>Regan Livingstone</td>
+                </tr>
+            </table>
+            <div class="container">
+                <div>
+                    <section class="join-us content">
+                        <h3>Join us at the Sid Williams Theatre</h3>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3579.1323808545044!2d-124.99994792285007!3d49.69181954169519!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x548813f532c72e3d%3A0xc764c4b8328af5ad!2sSid%20Williams%20Theatre!5e1!3m2!1sen!2sca!4v1764281407416!5m2!1sen!2sca"></iframe>
+                    </section> 
+                    <section class="newsletter">
+                        <div class="content">
+                            <h3>Stay Up to Date</h3>
+                            <p>Sign up to our newsletter to receive the latest information about upcoming events.</p>
+                            <form action="javascript: alert('Thank you!')" method="post">
+                                <fieldset>
+                                    <legend>Name</legend>
+                                    <label for="fname">First Name</label>
+                                    <input type="text" id="fname" placeholder="John">
+                                    <label for="lname">Last Name</label>
+                                    <input type="text" id="lname" placeholder="Doe">
+                                </fieldset>
+                                <fieldset>
+                                    <legend>Contact Info</legend>
+                                    <label for="email" class="required">Email Address</label>
+                                    <input type="email" id="email" placeholder="john_doe@aol.com" required>
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" placeholder="(---) --- ----">
+                                </fieldset>
+                                <div class="event-selection">
+                                    <label for="events">Receive updates for</label>
+                                    <select name="events" id="events">
+                                        <option value="all">All Upcoming Events</option>
+                                        <option value="winter">Winter 2025</option>
+                                        <option value="spring">Spring 2026</option>
+                                    </select>
+                                </div>
+                                <div class="privacy-policy">
+                                    <label for="agreement" class="required">I have read and agree to the <a href="#">Privacy Policy</a></label>
+                                    <input type="checkbox" id="agreement" required>
+                                </div>
+                                <div class="button-container">
+                                    <button type="submit">Sign Up</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+        <section class="acknowledgements content">
+            <div class="scroll-to" id="acknowledgements"></div>
+            <h2>Acknowledgements</h2>
+            <p>The Comox Valley School District Concert Band and Choir Festival gratefully acknowledges the support of the following people in making our festival a success:</p>
+            <ul>
+                <li>Long &amp; McQuade</li>
+                <li>Old House Hotel & Spa</li>
+                <li>Courtenay Fellowship Baptist Church</li>
+                <li>Sid Williams Theatre Staff & Volunteers</li>
+                <li>Andrew Taylor of Taylor'd Tech Services</li>
+                <li>SD71 Maintenance & Deliveries</li>
+                <li>SD71 Print Shop</li>
+                <li>Cristi May Sacht, SD71 Trustee</li>
+                <li>David Miller, Vice-Principal Highland Secondary</li>
+                <li>Wayne Kuhnert, Vice-Principal Highland Secondary</li>
+                <li>Dave Mills, Vice-Principal Mark R. Isfeld Secondary</li>
+                <li>Ed Jones, Volunteer</li>
+                <li>Kevin Marquette, Volunteer</li>
+                <li>Student Volunteers</li>
+            </ul>
+            <p>Thank you!</p>
+        </section>
+    </main>
+    <footer>
+        <div class="content">
+            <img src="images/logo.svg" alt="logo" width="200">
+            <nav>
+                <ul>
+                    <li>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="index.html#intro">Welcome</a></li>
+                            <li><a href="index.html#adjudicators">Adjudicators</a></li>
+                            <li><a href="index.html#schedule">Schedule</a></li>
+                            <li><a href="index.html#acknowledgements">Acknowledgements</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <ul>
+                            <li><a href="adjudicators.html">Adjudicators</a></li>
+                            <li><a href="adjudicators.html#scott-leithead">Scott Leithead</a></li>
+                            <li><a href="adjudicators.html#wendy-zander">Dr. Wendy Zander</a></li>
+                            <li><a href="adjudicators.html#kathie-van-lare">Kathie Van Lare</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <span>&copy; Jared Offerhall | DGL-105</span>
+    </footer>
+    <script src="scripts.js"></script>
+</body>
+</html>

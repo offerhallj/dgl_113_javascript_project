@@ -1,8 +1,13 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/GD6WJvuG)
-# DGL113 Course Project
+# Project Proposal
+For this project, I am going to be using the final website which I created for DGL 103 as my starting point. This website was created as a landing page for the 2025 Comox Valley Band & Choir Festival. The site contains a small amount of javascript (used to open and close the hamburger menu on the mobile site), but is otherwise entirely comprised of html and css. I have included the site in full in the [/docs](/docs/) folder in the [GitHub repository](https://github.com/dgl113-wi26-cvs1/course-project-offerhallj).
 
-1. This is the initial DGL113 project repository readme file. When you view this file, it means you have accepted the project and cloned the initial repository. There is no starting file other than this readme for the project. You will create your own files based on your proposal and design, add them to the docs/ folder, then push your work back to GitHub.
-2. Write your project proposal directly in this file in the section below. At a minimum, you should describe what a website you are going to work on and the 3 features that you plan to implement. See the project description on Brightspace for more details.
-3. `<b>`This part of the project is due Mon. March 2 at 11:59pm.`</b>`
+For this project, I intend to implement the following features using Javascript:
 
-## Project Proposal
+### Dynamic schedule
+In the site's current version, the Schedule section of the home page is hard-coded. This would make it tedious to update the schedule if events needed to be added, removed, or rearranged. I intend to implement a dynamic schedule using javascript which will populate the contents of the page based upon the contents of an Event list. Users will be able to filter events based upon school, date, event type, time, or other criteria.
+
+### Ticket Price Calculator
+I will implement a ticket price calculator to allow users to book tickets for the event. Users will be able to select the type and quantity of tickets that they'd like to purchase, with pricing options for children, adults, and seniors, and will be able to see the total cost of their purchase as they add and update their cart.
+
+### Volunteer Opportunities
+I will implement a new page for "volunteer opportunities" at the festival which will dynamically show available opportunities to the user. Users will be able to select an opportunity to view more details about it and to submit an application.
