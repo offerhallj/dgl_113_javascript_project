@@ -71,6 +71,7 @@ function addTicketToCart() {
     for (let ticket of tickets) {
         if (ticket.ticketType != ticketType) continue;
         ticket.updateQuantity(quantity);
+        updateTicketLine(ticketType, ticket.quantity)
         calculateTotal();
         // maybe do some animation
         return;
@@ -82,8 +83,11 @@ function addTicketToCart() {
     calculateTotal();
 }
 
-function updateTicketLine() {
-
+/** Update an exiting ticket line in the ticket table */
+function updateTicketLine(ticketType, newValue) {
+    const line = document.getElementById(`ticket-type-${ticketType}`);
+    const quantCell = line.querySelector(".quantity-cell");
+    quantCell.textContent = newValue;
 }
 
 /** Add a new line to the ticket table to display the tickets which have been added by the user */
@@ -92,6 +96,7 @@ function addTicketLine(newTicket) {
     tr.setAttribute("id", `ticket-type-${newTicket.ticketType}`);
     const quantCell = document.createElement("td");
     quantCell.textContent = newTicket.quantity;
+    quantCell.classList.add("quantity-cell");
     const typeCell = document.createElement("td");
     typeCell.textContent = newTicket.ticketType;
     const subtotalCell = document.createElement("td");
