@@ -1,16 +1,14 @@
 'use strict';
 
 class Performance {
-    #warmupTime; 
-    #performanceTime;
-    #numbers;
-    #school;
-    #city;
-    #teacher;
+    #warmupTime; #performanceStart; #performanceEnd;
+    #numbers; #school;
+    #city; #teacher;
 
-    constructor(warmupTime, performanceTime, numbers, school, city, teacher) {
+    constructor(warmupTime, performanceStart, performanceEnd, numbers, school, city, teacher) {
         this.#warmupTime = warmupTime;
-        this.#performanceTime = performanceTime;
+        this.#performanceStart = performanceStart;
+        this.#performanceEnd = performanceEnd;
         this.#teacher = teacher;
         this.#numbers = numbers;
         this.#school = school;
@@ -18,12 +16,75 @@ class Performance {
     }
 
     get warmupTime() { return this.#warmupTime; }
-    get performanceTime() { return this.#performanceTime; }
+    get performanceStart() { return this.#performanceStart; }
+    get performanceEnd() { return this.#performanceEnd; }
     get numbers() { return this.#numbers; }
     get teacher() { return this.#teacher; }
     get school() { return this.#school; }
     get city() { return this.#city; }
 }
 
-const scheduleContainer = document.getElementById("schedule-container");
+class Venue {
+    #location; #date; #typeOfPerformance; 
+    #performances = [];
+    
+    constructor(typeOfPerformance, location, date) {
+        this.#typeOfPerformance = typeOfPerformance;
+        this.#location = location;
+        this.#date = date;
+    }
 
+    addPerformance(performance) {
+        this.#performances.push(performance);
+    }
+
+    removePerformance(performance) {
+        let index = this.#performances.indexOf(performance);
+        if (index < 0) return;
+        this.#performances.splice(index, 1);
+    }
+
+    get performances() { return this.#performances; }
+    get typeOfPerformance() { return this.#typeOfPerformance; }
+    get location() { return this.#location; }
+    get date() { return this.#date; }
+}
+
+const venues = [];
+
+//** Create initial performance data to populate the schedule table when the page loads */
+function createInitialPerformanceData() {
+    const venue1 = new Venue("Concert Choir Festival", "Monday November 17, 2025", "Sid Williams Theatre");
+    const venue2 = new Venue("Concert Band Festival", "Tuesday, November 18, 2025", "Sid Williams Theatre");
+    const venue3 = new Venue("Concert Band Festival", "Wednesday, November 19, 2025", "Sid Williams Theatre");
+
+    venue1.addPerformance(new Performance("8:30", "9:00", "9:55", "21", "Isfeld", "Courtenay", "Jen Riley"));
+    venue1.addPerformance(new Performance("9:30", "10:00", "10:55", "20", "Highland", "Comox", "Carly Swain"));
+    venue1.addPerformance(new Performance("10:30", "11:00", "11:55", "40", "Cedar High Middle School", "Victoria", "Melissa McKnight"));
+    venue1.addPerformance(new Performance("11:45", "12:15", "13:10", "25", "Bella Voce Concert Choir", "Victoria", "Tina Horwood / Melissa McKnight"));
+    venue1.addPerformance(new Performance("12:45", "13:15", "14:10", "50", "Belmont Concert Choir", "Victoria", "Glynis Dawson"));
+    venue1.addPerformance(new Performance("1:45", "14:15", "15:10", "30", "Jazz Wave", "Victoria", "Tina Horwood"));
+    venue1.addPerformance(new Performance("2:45", "15:15", "16:10", "15", "EMCS", "Langley", "Alice Maundrell"));
+    venue1.addPerformance(new Performance("3:45", "16:15", "17:10", "50", "Royal Bay Concert Choir", "Victoria", "Karen Snowsell"));
+
+    venue2.addPerformance(new Performance("8:00", "8:30", "9:30", "25", "EMCS Concert Band", "Sooke", "Alice Maundrell"));
+    venue2.addPerformance(new Performance("9:00", "9:30", "10:30", "25", "Belmont Jr. Concert Band", "Victoria", "Izzy Spencer"));
+    venue2.addPerformance(new Performance("10:00", "10:30", "11:30", "20", "NDSS Senior Concert Band", "Nanaimo", "Sherilene Quezada & Michael MacKinnon"));
+    venue2.addPerformance(new Performance("11:00", "11:30", "12:30", "30", "NDSS Junior Concert Band", "Nanaimo", "Sherilene Quezada & Michael MacKinnon"));
+    venue2.addPerformance(new Performance("12:00", "12:30", "13:30", "35", "Belmont Sr. Concert Band", "Victoria", "Izzy Spencer"));
+    venue2.addPerformance(new Performance("1:00", "13:30", "14:30", "40", "Royal Bay Secondary 9/10 Concert Band", "Victoria", "Glenn Whitney"));
+    venue2.addPerformance(new Performance("2:00", "14:30", "15:30", "34", "Highland Sr. Concert Band", "Comox Valley", "Carly Swain"));
+    venue2.addPerformance(new Performance("3:00", "15:30", "16:30", "38", "Royal Bay Secondary Senior Concert Band", "Victoria", "Glenn Whitney"));
+
+    venue3.addPerformance(new Performance("8:30", "9:00", "10:00", "40", "Mark Isfeld Sr. Concert Band", "Comox Valley", "Linsay Duncan"));
+    venue3.addPerformance(new Performance("9:30", "10:00", "11:00", "50", "GP Vanier Jr. Concert Band", "Comox Valley", "Regan Livingstone"));
+    venue3.addPerformance(new Performance("10:30", "11:00", "12:00", "?", "Highland Junior Concert Band", "Comox Valley", "Carly Swain"));
+    venue3.addPerformance(new Performance("11:30", "12:00", "13:00", "50", "GP Vanier Sr. Concert Band", "Comox Valley", "Regan Livingstone"));
+
+    venues.push(venue1);
+    venues.push(venue2);
+    venues.push(venue3);
+}
+
+//** The HTML object containing the schedule tables */
+const scheduleContainer = document.getElementById("schedule-container");
