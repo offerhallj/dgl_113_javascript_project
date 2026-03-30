@@ -8,6 +8,26 @@ const TicketTypes = Object.freeze({
   Student: { name: "Student", price: 2.50, ageRange: [5, 17]  },
 });
 
+class Ticket {
+    #ticketType; #quantity;
+
+    constructor(ticketType, quantity) {
+        this.#ticketType = ticketType;
+        this.#quantity = quantity;
+    }
+
+    updateQuantity(value) { 
+        this.#quantity += value; 
+    }
+
+    getTotal() {
+        return TicketTypes[this.#ticketType].price * this.#quantity;
+    }
+
+    get quantity() { return this.#quantity; }
+    get ticketType() { return this.#ticketType; }
+}
+
 /** Populate the ticket type option on the purchase screen with the values of the TicketType enum */
 function populateTicketTypeOptions() {
     ticketTypeField.innerHTML = "";
@@ -25,18 +45,89 @@ function getTicketTypeOption(ticketType) {
     return option;
 }
 
+/** Calculate the subtotal of the 'add ticket' form */
 function calculateSubTotal() {
     const quantity = ticketQuantityField.value;
     const ticketType = ticketTypeField.value;
     subtotalLabel.textContent = `$${(quantity * TicketTypes[ticketType].price).toFixed(2)}`
 }
 
+function calculateTotal() {
+    let total = 0;
+    for (let ticket of tickets) {
+        total += ticket.getTotal();
+    }
+
+    totalLabel.textContent = `$${total.toFixed(2)}`;
+}
+
+/** Add the values selected in the 'add ticket' form to the shopping cart */
+function addTicketToCart() {
+    const quantity = parseInt(ticketQuantityField.value);
+    const ticketType = ticketTypeField.value;
+    
+    // first, determine if a line already exists for this ticket type
+    for (let ticket of tickets) {
+        if (ticket.ticketType != ticketType) continue;
+        ticket.updateQuantity(quantity);
+        calculateTotal();
+        // maybe do some animation
+        return;
+    }
+
+    const newTicket = new Ticket(ticketType, quantity);
+    tickets.push(newTicket);
+    addTicketLine(newTicket);
+    calculateTotal();
+}
+
+function updateTicketLine() {
+
+}
+
+/** Add a new line to the ticket table to display the tickets which have been added by the user */
+function addTicketLine(newTicket) {
+    const tr = document.createElement("tr");
+    tr.setAttribute("id", newTicket.ticketType);
+    const quantCell = document.createElement("td");
+    quantCell.textContent = newTicket.quantity;
+    const typeCell = document.createElement("td");
+    typeCell.textContent = newTicket.ticketType;
+    const subtotalCell = document.createElement("td");
+    subtotalCell.textContent = `$${newTicket.getTotal().toFixed(2)}`;
+    
+    const actionCell = document.createElement("td");
+    const deleteButton = document.createElement("button");
+    deleteButton.classList.add("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.addEventListener("click", e => removeTicketLine(newTicket.ticketType));
+    actionCell.appendChild(deleteButton);
+
+    tr.appendChild(quantCell);
+    tr.appendChild(typeCell);
+    tr.appendChild(subtotalCell);
+    tr.appendChild(actionCell);
+    addedTicketsContainer.appendChild(tr);
+}
+
+function removeTicketLine(ticketType) {
+    console.log(ticketType);
+}
+
 const ticketTypeField = document.getElementById("ticket-type");
-const subtotalLabel = document.getElementById("purchase-subtotal");
 const ticketQuantityField = document.getElementById("ticket-quantity");
+const subtotalLabel = document.getElementById("purchase-subtotal");
+const totalLabel = document.getElementById("total");
+
+const addedTicketsContainer = document.getElementById("added-tickets-container");
+const addTicketButton = document.getElementById("add-ticket");
+
+const tickets = [];
 
 ticketTypeField.addEventListener("change", calculateSubTotal);
 ticketQuantityField.addEventListener("change", calculateSubTotal);
+
+addTicketButton.addEventListener("click", addTicketToCart);
 
 populateTicketTypeOptions();
 calculateSubTotal();

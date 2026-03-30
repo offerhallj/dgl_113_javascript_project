@@ -132,26 +132,24 @@ nav > ul > li > a {
     font-weight: 400;
 }
 
-.nav-link:has(a.cta-button) {
+.nav-link:has(a.button) {
     padding: 0;
 }
 
-.cta-button {
+.button {
     font-size: 1.6rem;
     border-radius: 10px;
     background-color: #191822;
     color:#e7e7e7;
     border: 2px solid rgba(255, 255, 255, 0.25);
     padding: 8px 16px;
-}
-
-.cta-button {
     cursor: pointer;
     transition: all 0.1s ease-in-out;
 }
 
-.cta-button:hover {
+.button:hover {
     background-color: #e7e7e7;
+    border: 2px solid #191822;
     color:#191822;
 }
 
@@ -619,6 +617,18 @@ footer span {
     margin-left: 84px;
 }
 
+.ticket-options table .button {
+    text-decoration: none;
+    color: #e7e7e7;
+    display: block;
+    width: stretch;
+}
+
+.ticket-options table .button:hover {
+    text-decoration: none;
+    color: #191822;
+}
+
 /* I've added in this breakpoint to easy the transition between the mobile version and the desktop version */
 /* ===== Desktop Styling ===== */
 @media only screen and (min-width: 680px) { 
@@ -730,7 +740,7 @@ footer span {
         text-decoration: underline;
     }
 
-    .nav-link:hover > a.cta-button  {
+    .nav-link:hover > a.button  {
         text-decoration: none;
     }
 

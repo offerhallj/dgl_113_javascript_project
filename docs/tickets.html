@@ -45,7 +45,7 @@
                         <a href="tickets.html">Volunteer</a>
                     </li>
                     <li class="nav-link">
-                        <a class="cta-button" href="tickets.html">Purchase Tickets</a>
+                        <a class="button" href="tickets.html">Purchase Tickets</a>
                     </li>
                 </ul>
             </nav>
@@ -78,11 +78,14 @@
                                     </select>
                                 </td>
                                 <td id="purchase-subtotal">$0.00</td>
-                                <td><a class="button">Add</a></td>
+                                <td><a id="add-ticket" class="button">Add</a></td>
                             </tr>
                         </tbody>
+                        <tbody id="added-tickets-container">
+
+                        </tbody>
                     </table>
-                    <p>Total<span class="total">$0.00</span></p>
+                    <p>Total<span id="total" class="total">$0.00</span></p>
                 </div>
                 <form action="javascript: alert('Thank you!')" method="post">
                     <fieldset>
