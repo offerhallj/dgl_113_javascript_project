@@ -120,10 +120,6 @@ nav > ul {
     padding: 10px 15px;
 }
 
-nav > ul > li:first-child {
-    margin-bottom: 30px;
-}
-
 nav ul li {
     padding: 10px 0;
     font-weight: 300;
@@ -135,6 +131,30 @@ nav > ul > li > a {
     border-bottom: 1px solid rgba(255, 255, 255, 0.25);
     font-weight: 400;
 }
+
+.nav-link:has(a.cta-button) {
+    padding: 0;
+}
+
+.cta-button {
+    font-size: 1.6rem;
+    border-radius: 10px;
+    background-color: #191822;
+    color:#e7e7e7;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    padding: 8px 16px;
+}
+
+.cta-button {
+    cursor: pointer;
+    transition: all 0.1s ease-in-out;
+}
+
+.cta-button:hover {
+    background-color: #e7e7e7;
+    color:#191822;
+}
+
 
 /* ===== Hero ===== */
 
@@ -575,8 +595,9 @@ footer span {
 
     header nav {
         max-height: inherit;
-        text-align: left;
-        gap: 10px;
+        align-items: center;
+        display: flex;
+        gap: 16px;
     }
 
     header nav a:hover {
@@ -585,8 +606,9 @@ footer span {
 
     header nav ul {
         display: flex;
+        gap: 32px;
         flex-direction: row;
-        align-items: flex-start;
+        align-items: center;
         justify-content: flex-end;
     }
 
@@ -624,7 +646,7 @@ footer span {
     header nav .submenu *:last-child {
         padding-bottom: 15px;
     }
-    
+
     .nav-link:hover .submenu {
         max-height: 100vh;
     }
@@ -637,14 +659,14 @@ footer span {
         text-decoration: underline;
     }
 
+    .nav-link:hover > a.cta-button  {
+        text-decoration: none;
+    }
+
     nav > ul > li > a {
         font-size: 2.0rem;
-    }
-
-    header nav .nav-link:last-child {
-        text-align: right;
-    }
-
+    }    
+    
     /* ===== Hero ===== */
     .hero {
         margin-top: 60px;
@@ -734,7 +756,6 @@ footer span {
     .newsletter button {
         cursor: pointer;
         transition: all 0.1s ease-in-out;
-        border-color: #191822;
     }
 
     .newsletter button:hover {
