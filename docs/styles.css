@@ -292,37 +292,6 @@ video {
     margin-bottom: 35px;
 }
 
-.schedule table {
-    border-collapse: collapse;
-    width: calc(100vw - 10px);
-    margin: auto;
-    margin-bottom: 50px;
-}
-
-.schedule caption {
-    max-width: 80%;
-    margin: auto;
-    margin-bottom: 10px;
-}
-
-.schedule th, .schedule td {
-    border: 1px solid #35281f;
-    padding: 5px;
-}
-
-.schedule th {
-    background-color: #35281f;
-    color: #e7e7e7;
-}
-
-.schedule td {
-    text-align: center;
-}
-
-.schedule tr:nth-child(even) {
-    background-color: #d5d5d5;
-}
-
 .schedule > section {
     margin-top: 30px;
 }
@@ -343,6 +312,38 @@ video {
     margin-bottom: 30px;
 }
 
+/* ===== Table ===== */
+table {
+    border-collapse: collapse;
+    width: calc(100vw - 10px);
+    margin: auto;
+    margin-bottom: 50px;
+}
+
+caption {
+    max-width: 80%;
+    margin: auto;
+    margin-bottom: 10px;
+}
+
+th, td {
+    border: 1px solid #35281f;
+    padding: 5px;
+}
+
+th {
+    background-color: #35281f;
+    color: #e7e7e7;
+}
+
+td {
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background-color: #d5d5d5;
+}
+
 /* ===== Newsletter ===== */
 .newsletter {
     background-color: #35281f;
@@ -354,36 +355,39 @@ video {
     padding-bottom: 15px;
 }
 
-.newsletter form fieldset {
+
+/* ===== Form ===== */
+form fieldset {
     border: none;
     padding: 5px 0;
     margin-bottom: 10px;
 }
 
-.newsletter form label {
+form label {
     font-size: 1.2rem;
 }
 
-.newsletter form legend {
+form legend {
     border-bottom: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-.newsletter form fieldset * {
+form fieldset * {
     box-sizing: border-box;
     display: block;
     width: 100%;
 }
 
-.newsletter form input {
+form input, .ticket-options input {
     background-color: #e7e7e7;
     border-radius: 10px;
     font-size: 1.8rem;
     padding: 5px;
     min-height: 28px;
     margin: 5px 0;
+    border: 1px solid #35281f;
 }
 
-.newsletter form div {
+form div {
     text-align: left;
     display: flex;
     align-items: center;
@@ -391,11 +395,11 @@ video {
     gap: 10px;
 }
 
-.newsletter form .event-selection label {
+label:has(+select) {
     font-size: 1.6rem;
 }
 
-.newsletter form .event-selection select {
+select {
     flex: 1;
     background-color: #e7e7e7;
     color: #191822;
@@ -405,17 +409,17 @@ video {
     margin: 5px 0;
 }
 
-.newsletter form .privacy-policy label {
+form .privacy-policy label {
     flex: 1;
     text-align: right;
 }
 
-.newsletter form .button-container {
+form .button-container {
     justify-content: center;
     margin-top: 15px;
 }
 
-.newsletter form button {
+form button {
     border-radius: 10px;
     background-color: #191822;
     color: #e7e7e7;
@@ -546,6 +550,73 @@ footer span {
     border-radius: 10px;
     margin-bottom: 15px;
     box-shadow: 0 2px 10px #191822, 0 0 2px black;
+}
+
+/* ===== Tickets Page ===== */
+.tickets-page h1 {
+    padding: 16px;
+    color: #46223c;
+    text-shadow: none;
+    text-align: center;
+}
+
+.tickets-page a {
+    color: #46223c;
+    text-decoration: underline;
+}
+
+.tickets-page .content {
+    max-width: 720px;
+}
+
+.tickets-page .ticket-form {
+    background: linear-gradient(#e7e7e7ea, #e7e7e7ff), url("images/music-notation.jpg") no-repeat;
+    background-position: 50%;
+    background-size: cover;
+    color: #46223c;
+    margin: 96px auto 64px;
+}
+
+.ticket-form .field {
+    display: block;
+}
+
+.ticket-form fieldset {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+}
+
+.tickets-page table {
+    width: 100%;
+    table-layout: fixed;
+    margin: 0;
+}
+
+.tickets-page td select {
+    width: 100%;
+}
+
+.ticket-options input {
+    padding: initial;
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: initial;
+    width: stretch;
+}
+
+.ticket-options table thead tr th:first-child {
+    width: 84px;
+}
+
+.ticket-options p:last-child {
+    text-align: right;    
+    font-size: 2.0rem;
+}
+
+.ticket-options p:last-child span {
+    font-weight: 600;
+    margin-left: 84px;
 }
 
 /* I've added in this breakpoint to easy the transition between the mobile version and the desktop version */
