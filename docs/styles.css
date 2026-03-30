@@ -838,14 +838,15 @@ footer span {
         height: 100%;
     }
 
-    .newsletter button {
+    button {
         cursor: pointer;
         transition: all 0.1s ease-in-out;
     }
 
-    .newsletter button:hover {
+    button:hover {
         background-color: #e7e7e7;
-        color:#191822
+        color:#191822;
+        border: 2px solid #191822;
     }
 
     /* ===== Acknowledgements ===== */

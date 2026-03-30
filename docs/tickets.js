@@ -1,3 +1,9 @@
+/*
+ * Author: Jared Hall
+ * Purpose: To handle ticket management and purchases on ticket.html
+ * Last Updated: March 30th, 2025
+*/
+
 "use strict";
 
 // https://stackoverflow.com/questions/44447847/enums-in-javascript-with-es6
@@ -141,7 +147,7 @@ function removeTicket(ticketType) {
     calculateTotal();
 
     line.classList.add("on-removed");
-    setTimeout(e => addedTicketsContainer.removeChild(line), 150);
+    setTimeout(e => addedTicketsContainer.removeChild(line), 125);
 }
 
 const ticketTypeField = document.getElementById("ticket-type");
