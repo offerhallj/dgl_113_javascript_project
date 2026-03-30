@@ -1,5 +1,7 @@
 'use strict';
 
+// This script implements functionality to dynamically populate the schedule tables on the homepage without having to hardcode any of the schedule data into the html
+
 class Performance {
     #warmupTime; #performanceStart; #performanceEnd;
     #numbers; #school;
@@ -15,6 +17,7 @@ class Performance {
         this.#city = city;
     }
 
+    /** Create and return a tr HTML element populated with the Performance's data */
     drawTableRow() {
         let tr = document.createElement("tr");
         tr.appendChild(this.#createCell(this.#warmupTime))
@@ -26,19 +29,15 @@ class Performance {
         return tr;
     }
 
+    // I separated this into its own function so I could avoid creating a bunch of td elements in the function above
+    /** Create and return a td HTML element with the associated data applied to the cell's textcontent */
     #createCell(data) {
         let td = document.createElement("td");
         td.textContent = data;
         return td;
     }
 
-    get warmupTime() { return this.#warmupTime; }
-    get performanceStart() { return this.#performanceStart; }
-    get performanceEnd() { return this.#performanceEnd; }
-    get numbers() { return this.#numbers; }
-    get teacher() { return this.#teacher; }
-    get school() { return this.#school; }
-    get city() { return this.#city; }
+    // I removed the getters since they aren't actually being used
 }
 
 class Venue {
@@ -61,6 +60,7 @@ class Venue {
         this.#performances.splice(index, 1);
     }
 
+    /** Create and return a table HTML element with the data from this venue and all scheduled performances */
     drawTable() {
         let table = document.createElement("table");
         let caption = document.createElement("caption");
@@ -79,16 +79,11 @@ class Venue {
         table.appendChild(tbody);
         return table;
     }
-
-    get performances() { return this.#performances; }
-    get typeOfPerformance() { return this.#typeOfPerformance; }
-    get location() { return this.#location; }
-    get date() { return this.#date; }
 }
 
 const venues = [];
 
-//** Create initial performance data to populate the schedule table when the page loads */
+/** Create initial performance data to populate the schedule table when the page loads */
 function createInitialPerformanceData() {
     const venue1 = new Venue("Concert Choir Festival", "Monday November 17, 2025", "Sid Williams Theatre");
     const venue2 = new Venue("Concert Band Festival", "Tuesday, November 18, 2025", "Sid Williams Theatre");
@@ -122,7 +117,7 @@ function createInitialPerformanceData() {
     venues.push(venue3);
 }
 
-//** The HTML object containing the schedule tables */
+/** The HTML object containing the schedule tables */
 const scheduleContainer = document.getElementById("schedule-container");
 
 document.addEventListener("DOMContentLoaded", e => {
