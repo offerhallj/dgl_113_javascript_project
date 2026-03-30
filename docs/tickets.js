@@ -52,6 +52,7 @@ function calculateSubTotal() {
     subtotalLabel.textContent = `$${(quantity * TicketTypes[ticketType].price).toFixed(2)}`
 }
 
+/** Calculate the total cost of all tickets in the tickets list */
 function calculateTotal() {
     let total = 0;
     for (let ticket of tickets) {
@@ -88,7 +89,7 @@ function updateTicketLine() {
 /** Add a new line to the ticket table to display the tickets which have been added by the user */
 function addTicketLine(newTicket) {
     const tr = document.createElement("tr");
-    tr.setAttribute("id", newTicket.ticketType);
+    tr.setAttribute("id", `ticket-type-${newTicket.ticketType}`);
     const quantCell = document.createElement("td");
     quantCell.textContent = newTicket.quantity;
     const typeCell = document.createElement("td");
@@ -100,7 +101,7 @@ function addTicketLine(newTicket) {
     const deleteButton = document.createElement("button");
     deleteButton.classList.add("button");
     deleteButton.textContent = "Delete";
-    deleteButton.addEventListener("click", e => removeTicketLine(newTicket.ticketType));
+    deleteButton.addEventListener("click", e => removeTicket(newTicket.ticketType));
     actionCell.appendChild(deleteButton);
 
     tr.appendChild(quantCell);
@@ -110,8 +111,20 @@ function addTicketLine(newTicket) {
     addedTicketsContainer.appendChild(tr);
 }
 
-function removeTicketLine(ticketType) {
-    console.log(ticketType);
+/** Remove a ticket from the table and the tickets list */
+function removeTicket(ticketType) {
+    const line = document.getElementById(`ticket-type-${ticketType}`);
+    addedTicketsContainer.removeChild(line);
+    let indexToRemove = null;
+    for (let i in tickets) {
+        if (tickets[i].ticketType == ticketType) {
+            indexToRemove = i;
+            break;
+        }
+    }
+
+    tickets.splice(indexToRemove, 1);
+    calculateTotal();
 }
 
 const ticketTypeField = document.getElementById("ticket-type");
