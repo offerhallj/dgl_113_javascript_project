@@ -629,6 +629,10 @@ footer span {
     color: #191822;
 }
 
+.ticket-options table tbody:first-of-type tr {
+    border-bottom: 2px solid black;
+}
+
 /* I've added in this breakpoint to easy the transition between the mobile version and the desktop version */
 /* ===== Desktop Styling ===== */
 @media only screen and (min-width: 680px) { 

@@ -71,9 +71,8 @@ function addTicketToCart() {
     for (let ticket of tickets) {
         if (ticket.ticketType != ticketType) continue;
         ticket.updateQuantity(quantity);
-        updateTicketLine(ticketType, ticket.quantity)
+        updateTicketLine(ticket)
         calculateTotal();
-        // maybe do some animation
         return;
     }
 
@@ -84,10 +83,15 @@ function addTicketToCart() {
 }
 
 /** Update an exiting ticket line in the ticket table */
-function updateTicketLine(ticketType, newValue) {
-    const line = document.getElementById(`ticket-type-${ticketType}`);
+function updateTicketLine(ticket) {
+    const line = document.getElementById(`ticket-type-${ticket.ticketType}`);
+    const subtotalCell = line.querySelector(".subtotalCell-cell");
     const quantCell = line.querySelector(".quantity-cell");
-    quantCell.textContent = newValue;
+    quantCell.textContent = ticket.quantity;
+    subtotalCell.textContent = `$${ticket.getTotal().toFixed(2)}`;
+
+    line.classList.add("on-updated");
+    setTimeout(e => line.classList.remove("on-updated"), 250);
 }
 
 /** Add a new line to the ticket table to display the tickets which have been added by the user */
@@ -101,6 +105,7 @@ function addTicketLine(newTicket) {
     typeCell.textContent = newTicket.ticketType;
     const subtotalCell = document.createElement("td");
     subtotalCell.textContent = `$${newTicket.getTotal().toFixed(2)}`;
+    subtotalCell.classList.add("subtotalCell-cell");
     
     const actionCell = document.createElement("td");
     const deleteButton = document.createElement("button");
@@ -114,12 +119,16 @@ function addTicketLine(newTicket) {
     tr.appendChild(subtotalCell);
     tr.appendChild(actionCell);
     addedTicketsContainer.appendChild(tr);
+    tr.classList.add("on-added");
+    setTimeout(e => tr.classList.remove("on-added"), 250);
 }
 
 /** Remove a ticket from the table and the tickets list */
 function removeTicket(ticketType) {
     const line = document.getElementById(`ticket-type-${ticketType}`);
-    addedTicketsContainer.removeChild(line);
+    const button = line.querySelector("button");
+    button.disabled = true;
+
     let indexToRemove = null;
     for (let i in tickets) {
         if (tickets[i].ticketType == ticketType) {
@@ -127,9 +136,12 @@ function removeTicket(ticketType) {
             break;
         }
     }
-
+    
     tickets.splice(indexToRemove, 1);
     calculateTotal();
+
+    line.classList.add("on-removed");
+    setTimeout(e => addedTicketsContainer.removeChild(line), 150);
 }
 
 const ticketTypeField = document.getElementById("ticket-type");
