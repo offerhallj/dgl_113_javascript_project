@@ -1,3 +1,5 @@
+// this script was a part of the original website submited for DGL-105. Nothing has been added or changed here for this project
+
 const hamburgerIcon = document.getElementById("hamburger-icon");
 const navContainer = document.getElementById("nav-container");
 const xIcon = document.getElementById("x-icon");
