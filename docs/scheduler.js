@@ -15,6 +15,23 @@ class Performance {
         this.#city = city;
     }
 
+    drawTableRow() {
+        let tr = document.createElement("tr");
+        tr.appendChild(this.#createCell(this.#warmupTime))
+        tr.appendChild(this.#createCell(`${this.#performanceStart}-${this.#performanceEnd}`))
+        tr.appendChild(this.#createCell(this.#numbers))
+        tr.appendChild(this.#createCell(this.#school))
+        tr.appendChild(this.#createCell(this.#city))
+        tr.appendChild(this.#createCell(this.#teacher))
+        return tr;
+    }
+
+    #createCell(data) {
+        let td = document.createElement("td");
+        td.textContent = data;
+        return td;
+    }
+
     get warmupTime() { return this.#warmupTime; }
     get performanceStart() { return this.#performanceStart; }
     get performanceEnd() { return this.#performanceEnd; }
@@ -42,6 +59,25 @@ class Venue {
         let index = this.#performances.indexOf(performance);
         if (index < 0) return;
         this.#performances.splice(index, 1);
+    }
+
+    drawTable() {
+        let table = document.createElement("table");
+        let caption = document.createElement("caption");
+        caption.textContent = `${this.#typeOfPerformance} - ${this.#date} - ${this.#location}`;
+        
+        let thead = document.createElement("thead");
+        thead.innerHTML = "<tr><th>Warm Up</th><th>Performance</th><th>#'s</th><th>School</th><th>City</th><th>Teacher</th></tr>"
+        
+        let tbody = document.createElement("tbody");
+        for (let performance of this.#performances) {
+            tbody.appendChild(performance.drawTableRow());
+        }
+        
+        table.appendChild(caption);
+        table.appendChild(thead);
+        table.appendChild(tbody);
+        return table;
     }
 
     get performances() { return this.#performances; }
@@ -88,3 +124,12 @@ function createInitialPerformanceData() {
 
 //** The HTML object containing the schedule tables */
 const scheduleContainer = document.getElementById("schedule-container");
+
+document.addEventListener("DOMContentLoaded", e => {
+    createInitialPerformanceData();
+    scheduleContainer.innerHTML = "";
+    for(let venue of venues) {
+        let table = venue.drawTable();
+        scheduleContainer.appendChild(table);
+    }
+})
