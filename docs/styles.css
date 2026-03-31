@@ -376,7 +376,7 @@ form fieldset * {
 }
 
 form input, .ticket-options input {
-    background-color: #e7e7e7;
+    background-color: #ffffff;
     border-radius: 10px;
     font-size: 1.8rem;
     padding: 5px;
@@ -758,9 +758,36 @@ https://www.reddit.com/r/css/comments/15qu1ml/restrict_childs_height_to_parents_
     padding-left: 4px;
 }
 
+.volunteer-page #details-container p:last-of-type {
+    border-bottom: 1px solid #46223c;
+    padding-bottom: 16px;
+}
+
 .volunteer-page #details-container .button {
     margin-top: 16px;
 }
+
+.volunteer-page #details-container label {
+    font-size: 1.4rem;
+}
+
+.volunteer-page form {
+    margin-top: 16px;
+}
+
+.volunteer-page form fieldset {
+    margin: 0;
+}
+
+.volunteer-page input {
+    font-size: 1.6rem;
+}
+
+.volunteer-page input[type="file"] {
+    border: 0;
+    background-color: initial;
+}
+
 
 /* I've added in this breakpoint to easy the transition between the mobile version and the desktop version */
 /* ===== Desktop Styling ===== */

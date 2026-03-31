@@ -65,16 +65,22 @@
                     <p class="label">Contact</p>
                     <p id="contact-name">Sherilene Quezada & Michael MacKinnon</p>
                     <p id="contact-email">michael.mackinnon@example.com</p>
-                    <form>
+                    <form action="javascript: alert('Thank you for your interest!')" method="post">
+                        <fieldset>
+                            <label class="required" for="name">Name</label>
+                            <input type="text" id="name" required>
+                             <label class="required" for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </fieldset>
+                        <fieldset>
+                            <label for="message">Message</label>
+                            <textarea rows="8" id="message"></textarea>
+                        </fieldset>
                         <fieldset>
                             <label for="resume">Resume</label>
                             <input type="file" id="resume">
                         </fieldset>
-                        <fieldset>
-                            <label for="Message">Message</label>
-                            <textarea rows="8" id="Message"></textarea>
-                        </fieldset>
-                        <button class="button">Contact</button>
+                        <button type="submit">Apply</button>
                     </form>
                 </div>
             </div>
