@@ -1,0 +1,67 @@
+class VolunteerOpportunity {
+    #title; #description; #startDate; #endDate; #startTime; #endTime; #contact; #contactEmail; #location;
+
+    constructor(title, description, startDate, endDate, startTime, endTime, contact, contactEmail, location) {
+        this.#title = title;
+        this.#description = description;
+        this.#startDate = startDate;
+        this.#endDate = endDate;
+        this.#startTime = startTime;
+        this.#endTime = endTime;
+        this.#contact = contact;
+        this.#contactEmail = contactEmail;
+        this.#location = location;
+    }
+
+    get title() { return this.#title; }
+    get description() { return this.#description; }
+    get startDate() { return this.#startDate; }
+    get endDate() { return this.#endDate; }
+    get startTime() { return this.#startTime; }
+    get endTime() { return this.#endTime; }
+    get contact() { return this.#contact; }
+    get contactEmail() { return this.#contactEmail; }
+    get location() { return this.#location; }
+}
+
+/** Populate the volunteerOpportunities list with the values of a local json file */
+function populateOpportunitiesFromLocalJson(res) {
+    // I got the code for this fetch from the following stackoverflow discussion
+    // https://stackoverflow.com/questions/49481934/fetching-local-json
+    fetch(res)
+        .then(res => res.json())
+        .then(data => {
+            for(let opportunity of data.volunteerOpportunities) {
+                let oppInstance = new VolunteerOpportunity(
+                    // I used AI to generate the json file to populate the volunteer opportunities
+                    // and it added "for {location}" to the title for each opporunitiy
+                    // so this is just to remove that part without having to reprompt the ai
+                    opportunity.title.split(" for ")[0],
+                    opportunity.description,
+                    opportunity.startDate,
+                    opportunity.endDate,
+                    opportunity.startTime,
+                    opportunity.endTime,
+                    opportunity.contact,
+                    opportunity.contactEmail,
+                    opportunity.location
+                )
+
+                volunteerOpportunities.push(oppInstance);
+            }
+ 
+            displayOpportunities();
+        });
+}
+    
+function displayOpportunities() {
+    console.log(volunteerOpportunities.length);
+
+    for (let opp of volunteerOpportunities) {
+        console.log(opp.title);
+    }
+}
+
+const volunteerOpportunities = [];
+
+populateOpportunitiesFromLocalJson("./data/volunteer-opportunities.json");

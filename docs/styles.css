@@ -553,6 +553,7 @@ footer span {
 /* ===== Tickets Page ===== */
 .tickets-page h1 {
     padding: 16px;
+    padding-top: 64px;
     color: #46223c;
     text-shadow: none;
     text-align: center;
@@ -572,7 +573,7 @@ footer span {
     background-position: 50%;
     background-size: cover;
     color: #46223c;
-    margin: 96px auto 64px;
+    margin: 64px auto;
 }
 
 .ticket-form .field {
@@ -632,6 +633,29 @@ footer span {
 .ticket-options table tbody:first-of-type tr {
     border-bottom: 2px solid black;
 }
+
+/* ===== Volunteers ===== */
+.volunteer-page section {
+    min-height: calc(100vh - 375px);
+    background: linear-gradient(#e7e7e7ea, #e7e7e7ff), url("images/music-notation.jpg") no-repeat;
+    background-position: 50%;
+    background-size: cover;
+    color: #46223c;
+    margin: 64px auto;
+}
+
+.volunteer-page h1 {
+    padding: 16px;
+    padding-top: 64px;
+    color: #46223c;
+    text-shadow: none;
+    text-align: center;
+}
+
+.volunteer-page .content {
+    max-width: 720px;
+}
+
 
 /* I've added in this breakpoint to easy the transition between the mobile version and the desktop version */
 /* ===== Desktop Styling ===== */

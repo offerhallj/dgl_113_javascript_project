@@ -1,0 +1,226 @@
+{
+  "volunteerOpportunities": [
+    {
+      "title": "Stage & Audience Support for Isfeld Choir",
+      "description": "Assist with stage transitions, choir setup, and audience ushering for the Isfeld performance.",
+      "startDate": "2025-11-17",
+      "endDate": "2025-11-17",
+      "startTime": "08:30",
+      "endTime": "09:55",
+      "contact": "Jen Riley",
+      "contactEmail": "jen.riley@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Backstage Coordination for Highland Choir",
+      "description": "Support backstage coordination and help guide the Highland choir to warm‑up and stage areas.",
+      "startDate": "2025-11-17",
+      "endDate": "2025-11-17",
+      "startTime": "09:30",
+      "endTime": "10:55",
+      "contact": "Carly Swain",
+      "contactEmail": "carly.swain@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Equipment & Timing Support for Cedar Middle School Choir",
+      "description": "Assist with equipment setup and timing support for Cedar High Middle School’s performance.",
+      "startDate": "2025-11-17",
+      "endDate": "2025-11-17",
+      "startTime": "10:30",
+      "endTime": "11:55",
+      "contact": "Melissa McKnight",
+      "contactEmail": "melissa.mcknight@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Stage Flow Assistance for Bella Voce Choir",
+      "description": "Help with stage flow, choir movement, and audience seating for Bella Voce.",
+      "startDate": "2025-11-17",
+      "endDate": "2025-11-17",
+      "startTime": "11:45",
+      "endTime": "13:10",
+      "contact": "Tina Horwood / Melissa McKnight",
+      "contactEmail": "tina.horwood@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Backstage Support for Belmont Concert Choir",
+      "description": "Provide backstage assistance and support adjudicator materials for Belmont Concert Choir.",
+      "startDate": "2025-11-17",
+      "endDate": "2025-11-17",
+      "startTime": "12:45",
+      "endTime": "14:10",
+      "contact": "Glynis Dawson",
+      "contactEmail": "glynis.dawson@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Jazz Ensemble Setup for Jazz Wave",
+      "description": "Assist with jazz ensemble setup, microphones, and stage transitions.",
+      "startDate": "2025-11-17",
+      "endDate": "2025-11-17",
+      "startTime": "13:45",
+      "endTime": "15:10",
+      "contact": "Tina Horwood",
+      "contactEmail": "tina.horwood@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Performer Check‑In & Backstage Support for EMCS Choir",
+      "description": "Help with performer check‑in and backstage coordination for EMCS.",
+      "startDate": "2025-11-17",
+      "endDate": "2025-11-17",
+      "startTime": "14:45",
+      "endTime": "16:10",
+      "contact": "Alice Maundrell",
+      "contactEmail": "alice.maundrell@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Stage Management Support for Royal Bay Choir",
+      "description": "Assist with stage management and timing for Royal Bay’s performance.",
+      "startDate": "2025-11-17",
+      "endDate": "2025-11-17",
+      "startTime": "15:45",
+      "endTime": "17:10",
+      "contact": "Karen Snowsell",
+      "contactEmail": "karen.snowsell@example.com",
+      "location": "Sid Williams Theatre"
+    },
+
+    {
+      "title": "Band Setup & Stage Support for EMCS Concert Band",
+      "description": "Assist with band setup, percussion placement, and stage transitions.",
+      "startDate": "2025-11-18",
+      "endDate": "2025-11-18",
+      "startTime": "08:00",
+      "endTime": "09:30",
+      "contact": "Alice Maundrell",
+      "contactEmail": "alice.maundrell@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Warm‑Up Room & Equipment Support for Belmont Jr. Band",
+      "description": "Support warm‑up room flow and help move band equipment on and off stage.",
+      "startDate": "2025-11-18",
+      "endDate": "2025-11-18",
+      "startTime": "09:00",
+      "endTime": "10:30",
+      "contact": "Izzy Spencer",
+      "contactEmail": "izzy.spencer@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Percussion & Adjudicator Support for NDSS Senior Band",
+      "description": "Assist with percussion setup and adjudicator material handling.",
+      "startDate": "2025-11-18",
+      "endDate": "2025-11-18",
+      "startTime": "10:00",
+      "endTime": "11:30",
+      "contact": "Sherilene Quezada & Michael MacKinnon",
+      "contactEmail": "sherilene.quezada@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Stage Reset & Student Movement Support for NDSS Junior Band",
+      "description": "Help with stage resets and student movement between warm‑up and performance spaces.",
+      "startDate": "2025-11-18",
+      "endDate": "2025-11-18",
+      "startTime": "11:00",
+      "endTime": "12:30",
+      "contact": "Sherilene Quezada & Michael MacKinnon",
+      "contactEmail": "michael.mackinnon@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Equipment Logistics for Belmont Sr. Concert Band",
+      "description": "Assist with equipment logistics and backstage coordination.",
+      "startDate": "2025-11-18",
+      "endDate": "2025-11-18",
+      "startTime": "12:00",
+      "endTime": "13:30",
+      "contact": "Izzy Spencer",
+      "contactEmail": "izzy.spencer@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Warm‑Up & Stage Transition Support for Royal Bay 9/10 Band",
+      "description": "Support stage transitions and help manage warm‑up room timing.",
+      "startDate": "2025-11-18",
+      "endDate": "2025-11-18",
+      "startTime": "13:00",
+      "endTime": "14:30",
+      "contact": "Glenn Whitney",
+      "contactEmail": "glenn.whitney@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Equipment Placement & Backstage Flow for Highland Sr. Band",
+      "description": "Assist with equipment placement and backstage flow.",
+      "startDate": "2025-11-18",
+      "endDate": "2025-11-18",
+      "startTime": "14:00",
+      "endTime": "15:30",
+      "contact": "Carly Swain",
+      "contactEmail": "carly.swain@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Stage Reset & Adjudicator Support for Royal Bay Sr. Band",
+      "description": "Help with stage resets and support adjudicator needs.",
+      "startDate": "2025-11-18",
+      "endDate": "2025-11-18",
+      "startTime": "15:00",
+      "endTime": "16:30",
+      "contact": "Glenn Whitney",
+      "contactEmail": "glenn.whitney@example.com",
+      "location": "Sid Williams Theatre"
+    },
+
+    {
+      "title": "Band Setup & Timing Support for Mark Isfeld Sr. Band",
+      "description": "Assist with band setup and timing for the Mark Isfeld senior ensemble.",
+      "startDate": "2025-11-19",
+      "endDate": "2025-11-19",
+      "startTime": "08:30",
+      "endTime": "10:00",
+      "contact": "Linsay Duncan",
+      "contactEmail": "linsay.duncan@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Equipment Movement Support for GP Vanier Jr. Band",
+      "description": "Support junior band equipment movement and backstage coordination.",
+      "startDate": "2025-11-19",
+      "endDate": "2025-11-19",
+      "startTime": "09:30",
+      "endTime": "11:00",
+      "contact": "Regan Livingstone",
+      "contactEmail": "regan.livingstone@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Stage Transition Support for Highland Jr. Band",
+      "description": "Assist with stage transitions and warm‑up room timing.",
+      "startDate": "2025-11-19",
+      "endDate": "2025-11-19",
+      "startTime": "10:30",
+      "endTime": "12:00",
+      "contact": "Carly Swain",
+      "contactEmail": "carly.swain@example.com",
+      "location": "Sid Williams Theatre"
+    },
+    {
+      "title": "Senior Band Setup & Backstage Support for GP Vanier",
+      "description": "Help with senior band setup, percussion placement, and backstage flow.",
+      "startDate": "2025-11-19",
+      "endDate": "2025-11-19",
+      "startTime": "11:30",
+      "endTime": "13:00",
+      "contact": "Regan Livingstone",
+      "contactEmail": "regan.livingstone@example.com",
+      "location": "Sid Williams Theatre"
+    }
+  ]
+}
