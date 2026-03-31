@@ -1,3 +1,9 @@
+/*
+ * Author: Jared Hall
+ * Purpose: To apply simple animations to the ticket page transactions
+ * Last Updated: March 30th, 2026
+*/
+
 @keyframes updateLine {
     0% { background-color: initial; }
     50% { background-color: #ffffcf; }

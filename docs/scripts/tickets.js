@@ -1,18 +1,12 @@
 /*
  * Author: Jared Hall
- * Purpose: To handle ticket management and purchases on ticket.html
- * Last Updated: March 30th, 2025
+ * Purpose: This script handles ticket management and "purchases" on ticket.html
+ * Last Updated: March 30th, 2026
 */
 
 "use strict";
 
-// https://stackoverflow.com/questions/44447847/enums-in-javascript-with-es6
-const TicketTypes = Object.freeze({
-  Adult: { name: "Adult", price: 5.00, ageRange: [18, 54] },
-  Child: { name: "Child", price: 1.50, ageRange: [0, 5] },
-  Senior: { name: "Senior", price: 3.00, ageRange: [55, -1] },
-  Student: { name: "Student", price: 2.50, ageRange: [5, 17]  }
-});
+// ===== Class Declarations ===== //
 
 class Ticket {
     #ticketType; #quantity;
@@ -22,10 +16,12 @@ class Ticket {
         this.#quantity = quantity;
     }
 
+    /** Update the quantity of the ticket by the given value */
     updateQuantity(value) { 
         this.#quantity += value; 
     }
 
+    /** Return the total price of the ticket accounting for the quantity */
     getTotal() {
         return TicketTypes[this.#ticketType].price * this.#quantity;
     }
@@ -34,7 +30,18 @@ class Ticket {
     get ticketType() { return this.#ticketType; }
 }
 
-/** Populate the ticket type option on the purchase screen with the values of the TicketType enum */
+// I wanted to create a enum for the ticket type so I google it and found the following page
+// https://stackoverflow.com/questions/44447847/enums-in-javascript-with-es6
+const TicketTypes = Object.freeze({
+  Adult: { name: "Adult", price: 5.00, ageRange: [18, 54] },
+  Child: { name: "Child", price: 1.50, ageRange: [0, 5] },
+  Senior: { name: "Senior", price: 3.00, ageRange: [55, -1] },
+  Student: { name: "Student", price: 2.50, ageRange: [5, 17]  }
+});
+
+// ===== Define Functions ===== //
+
+/** Populate the ticket type selector with the values of the TicketType enum */
 function populateTicketTypeOptions() {
     ticketTypeField.innerHTML = "";
     ticketTypeField.appendChild(getTicketTypeOption(TicketTypes.Child));
@@ -43,7 +50,7 @@ function populateTicketTypeOptions() {
     ticketTypeField.appendChild(getTicketTypeOption(TicketTypes.Senior));
 }
 
-/** Returns an option element for the given TicketType */
+/** Returns an "option" html element for the given TicketType */
 function getTicketTypeOption(ticketType) {
     const option = document.createElement("option");
     option.setAttribute("value", ticketType.name);
@@ -56,16 +63,6 @@ function calculateSubTotal() {
     const quantity = ticketQuantityField.value;
     const ticketType = ticketTypeField.value;
     subtotalLabel.textContent = `$${(quantity * TicketTypes[ticketType].price).toFixed(2)}`
-}
-
-/** Calculate the total cost of all tickets in the tickets list */
-function calculateTotal() {
-    let total = 0;
-    for (let ticket of tickets) {
-        total += ticket.getTotal();
-    }
-
-    totalLabel.textContent = `$${total.toFixed(2)}`;
 }
 
 /** Add the values selected in the 'add ticket' form to the shopping cart */
@@ -81,23 +78,21 @@ function addTicketToCart() {
         calculateTotal();
         return;
     }
-
+    
     const newTicket = new Ticket(ticketType, quantity);
     tickets.push(newTicket);
     addTicketLine(newTicket);
     calculateTotal();
 }
 
-/** Update an exiting ticket line in the ticket table */
-function updateTicketLine(ticket) {
-    const line = document.getElementById(`ticket-type-${ticket.ticketType}`);
-    const subtotalCell = line.querySelector(".subtotalCell-cell");
-    const quantCell = line.querySelector(".quantity-cell");
-    quantCell.textContent = ticket.quantity;
-    subtotalCell.textContent = `$${ticket.getTotal().toFixed(2)}`;
+/** Calculate the total cost of all tickets in the tickets list */
+function calculateTotal() {
+    let total = 0;
+    for (let ticket of tickets) {
+        total += ticket.getTotal();
+    }
 
-    line.classList.add("on-updated");
-    setTimeout(e => line.classList.remove("on-updated"), 250);
+    totalLabel.textContent = `$${total.toFixed(2)}`;
 }
 
 /** Add a new line to the ticket table to display the tickets which have been added by the user */
@@ -129,6 +124,20 @@ function addTicketLine(newTicket) {
     setTimeout(e => tr.classList.remove("on-added"), 250);
 }
 
+
+/** Update an exiting ticket line in the ticket table */
+function updateTicketLine(ticket) {
+    const line = document.getElementById(`ticket-type-${ticket.ticketType}`);
+    const subtotalCell = line.querySelector(".subtotalCell-cell");
+    const quantCell = line.querySelector(".quantity-cell");
+    quantCell.textContent = ticket.quantity;
+    subtotalCell.textContent = `$${ticket.getTotal().toFixed(2)}`;
+    
+    line.classList.add("on-updated");
+    setTimeout(e => line.classList.remove("on-updated"), 250);
+}
+
+
 /** Remove a ticket from the table and the tickets list */
 function removeTicket(ticketType) {
     const line = document.getElementById(`ticket-type-${ticketType}`);
@@ -150,6 +159,8 @@ function removeTicket(ticketType) {
     setTimeout(e => addedTicketsContainer.removeChild(line), 125);
 }
 
+// ===== Define Variables and Cache Document Elements ===== //
+
 const ticketTypeField = document.getElementById("ticket-type");
 const ticketQuantityField = document.getElementById("ticket-quantity");
 const subtotalLabel = document.getElementById("purchase-subtotal");
@@ -160,10 +171,13 @@ const addTicketButton = document.getElementById("add-ticket");
 
 const tickets = [];
 
+// ===== Create Event Listeners ===== //
+
 ticketTypeField.addEventListener("change", calculateSubTotal);
 ticketQuantityField.addEventListener("change", calculateSubTotal);
-
 addTicketButton.addEventListener("click", addTicketToCart);
 
-populateTicketTypeOptions();
-calculateSubTotal();
+document.addEventListener("DOMContentLoaded", () => {
+    populateTicketTypeOptions();
+    calculateSubTotal();
+})

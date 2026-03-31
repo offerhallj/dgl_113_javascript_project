@@ -1,3 +1,10 @@
+/*
+ * Author: Jared Hall
+ * Purpose: This script opens and closes the hamburger menu on the mobile site
+ * Last Updated: I don't remember
+*/
+
+
 // this script was a part of the original website submited for DGL-105. Nothing has been added or changed here for this project
 
 const hamburgerIcon = document.getElementById("hamburger-icon");

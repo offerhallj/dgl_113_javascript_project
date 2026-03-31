@@ -1,3 +1,9 @@
+/*
+ * Author: Jared Hall
+ * Purpose: To style the content of the webpages
+ * Last Updated: March 31st, 2026
+*/
+
 /* ===== General Styles ===== */
 
 html {
@@ -201,7 +207,7 @@ video {
 
 /* ====== Intro ====== */
 .intro {
-    background: linear-gradient(#e7e7e7ea, #e7e7e7ff), url("images/music-notation.jpg") no-repeat;
+    background: linear-gradient(#e7e7e7ea, #e7e7e7ff), url("../images/music-notation.jpg") no-repeat;
     background-position: 50%;
     background-size: cover;
     text-align: justify;
@@ -502,7 +508,7 @@ footer span {
 /* ===== Adjudicators Page ===== */
 
 .adjudicators-page .hero {
-    background: linear-gradient(#e7e7e7ea, #e7e7e7ff), url("images/music-notation.jpg") no-repeat;
+    background: linear-gradient(#e7e7e7ea, #e7e7e7ff), url("../images/music-notation.jpg") no-repeat;
     background-position: 50%;
     background-size: cover;
     text-align: justify;
@@ -534,7 +540,7 @@ footer span {
 
 /* initially I had intended to just give these brown background, but I didn't like the brown background against the footer so I added the image and the gradient instead to break things up a bit */
 .adjudicators-page section:nth-child(even){
-    background: linear-gradient(#35281fff, #35281fea), url("images/music-notation.jpg") no-repeat;
+    background: linear-gradient(#35281fff, #35281fea), url("../images/music-notation.jpg") no-repeat;
     background-position: 50%;
     background-size: cover;
     color: #e7e7e7;
@@ -569,7 +575,7 @@ footer span {
 }
 
 .tickets-page .ticket-form {
-    background: linear-gradient(#e7e7e7ea, #e7e7e7ff), url("images/music-notation.jpg") no-repeat;
+    background: linear-gradient(#e7e7e7ea, #e7e7e7ff), url("../images/music-notation.jpg") no-repeat;
     background-position: 50%;
     background-size: cover;
     color: #46223c;
@@ -637,7 +643,7 @@ footer span {
 /* ===== Volunteers ===== */
 .volunteer-page {
     min-height: calc(100vh - 375px);
-    background: linear-gradient(#e7e7e7ea, #e7e7e7ff), url("images/music-notation.jpg") no-repeat;
+    background: linear-gradient(#e7e7e7ea, #e7e7e7ff), url("../images/music-notation.jpg") no-repeat;
     background-position: 50%;
     background-size: cover;
     color: #46223c;
@@ -703,7 +709,6 @@ https://www.reddit.com/r/css/comments/15qu1ml/restrict_childs_height_to_parents_
 
 .overview-header, .details-header {
     background-color: #35281f;
-    box-shadow: 0 2px 5px #35281f;
     color: #e7e7e7;
     padding: 16px;
     margin: 0;

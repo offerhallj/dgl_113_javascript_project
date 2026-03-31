@@ -1,3 +1,13 @@
+/*
+ * Author: Jared Hall
+ * Purpose: This script displays volunteer opportunities to the user and tracks which opportunities have been applied for
+ * Last Updated: March 30th, 2025
+*/
+
+'use strict';
+
+// ===== Class Declarations ===== //
+
 class VolunteerOpportunity {
     #title; #description; #startDate; #endDate; #startTime; #endTime; #contact; #contactEmail; #location; #jobID;
     
@@ -42,6 +52,11 @@ class VolunteerOpportunity {
         return item;
     }
 
+    /** Get the html overview element to display this opportunity in the overview sidebar */
+    getOverviewElement() {
+        return this.#element;
+    }
+    
     /** Set whether the ui element has the highlight class applied */
     setHighlight(value) {
         if (this.#element == null) return;
@@ -49,33 +64,31 @@ class VolunteerOpportunity {
         else this.#element.classList.remove("highlight");
     }
 
-    /** Get the html overview element to display this opportunity in the overview sidebar */
-    getOverviewElement() {
-        return this.#element;
-    }
-
-    // I had initially written this function to use "this" instead of having the "opportunity" parameter, 
+    // I had initially written this function to use "this" instead of having the "instance" parameter, 
     // but I kept getting an error that "this.setHighlight" was not a function. Eventually I realized that 
     // the event listener in the constructor was setting "this" to the button rather than the instance of the class,
     // so I'm feeding in the instance explicitly to fix that
     /** Select an instance of VolunteerOpportunity and display its details */
-    selectElement(opportunity) {
+    selectElement(instance) {
         // console.log(this);
 
+        // if an element is already active, unhighlight it
         if (VolunteerOpportunity.#activeElement != null) 
             VolunteerOpportunity.#activeElement.setHighlight(false);
         
-        VolunteerOpportunity.#activeElement = opportunity;
-        opportunity.setHighlight(true);
-        showOpportunityDetails(opportunity)
+        // set this element to active, highlight it, and show its details
+        VolunteerOpportunity.#activeElement = instance;
+        instance.setHighlight(true);
+        showOpportunityDetails(instance)
     }
 
-    /** Get a string range for the start and end dates to display in the details window */
+    /** Format the start and end dates to display them in the details window */
     get dateRange() {
         if (this.#startDate.toDateString() == this.#endDate.toDateString()) return this.#startDate.toDateString();
         else return `${this.#startDate.toDateString()} - ${this.#endDate.toDateString()}`
     }
 
+    /** Format the start and end times to display them in the details window */
     get timeRange() {
         if (this.#startTime == this.#endTime) return this.#startTime;
         else return `${this.#startTime} to ${this.#endTime}`
@@ -92,6 +105,8 @@ class VolunteerOpportunity {
     get location() { return this.#location; }
     get jobID() { return this.#jobID; }
 }
+
+// ===== Define Functions ===== //
 
 /** Populate the volunteerOpportunities list with the values of a local json file */
 function populateOpportunitiesFromLocalJson(res) {
@@ -168,6 +183,9 @@ function applyForPosition() {
     localStorage.setItem(APPLICATION_KEY, applicationsSent.toString());
 }
 
+// ===== Define Variables and Cache Document Elements ===== //
+
+/** The key used to store the application list in local storage */
 const APPLICATION_KEY = "applications";
 
 /** All available Volunteer Opportunities */
@@ -178,6 +196,7 @@ let applicationsSent = [];
 
 const overviewContainer = document.getElementById("overview-scroller");
 const opportunityCounter = document.getElementById("opportunity-counter");
+const applyButton = document.getElementById("apply-button");
 
 // I'm sure this isn't best practice, but I got lazy with my id names and didn't want to change the html and css, 
 // so I just used a query selector to target the correct instances
@@ -190,7 +209,8 @@ const detailContactName = document.querySelector("#details-container #contact-na
 const detailContactEmail = document.querySelector("#details-container #contact-email"); 
 const detailMessage = document.querySelector("#details-container #message"); 
 const alreadyAppliedMessage = document.querySelector("#details-container form small"); 
-const applyButton = document.getElementById("apply-button");
+
+// ===== Create Event Listeners ===== //
 
 document.addEventListener("DOMContentLoaded", () => {
     let applications = localStorage.getItem(APPLICATION_KEY);
