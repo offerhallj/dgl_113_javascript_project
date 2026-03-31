@@ -36,6 +36,16 @@ class VolunteerOpportunity {
         return item;
     }
 
+    get dateRange() {
+        if (this.#startDate.toDateString() == this.#endDate.toDateString()) return this.#startDate.toDateString();
+        else return `${this.#startDate.toDateString()} - ${this.#endDate.toDateString()}`
+    }
+
+    get timeRange() {
+        if (this.#startTime == this.#endTime) return this.#startTime;
+        else return `${this.#startTime} to ${this.#endTime}`
+    }
+
     get title() { return this.#title; }
     get description() { return this.#description; }
     get startDate() { return this.#startDate; }
@@ -62,8 +72,8 @@ function populateOpportunitiesFromLocalJson(res) {
                     opportunity.jobID,
                     opportunity.title.split(" for ")[0],
                     opportunity.description,
-                    opportunity.startDate,
-                    opportunity.endDate,
+                    new Date(Date.parse(opportunity.startDate)),
+                    new Date(Date.parse(opportunity.endDate)),
                     opportunity.startTime,
                     opportunity.endTime,
                     opportunity.contact,
@@ -89,10 +99,31 @@ function displayOpportunityOverview() {
 }
 
 function showOpportunityDetails(opportunity) {
+    detailTitle.textContent = opportunity.title;
+    detailDescription.textContent = opportunity.description;
+    detailLocation.textContent = opportunity.location;
+    detailDates.textContent = opportunity.dateRange;
+    detailTime.textContent = opportunity.timeRange;
+    detailContactName.textContent = opportunity.contact;
+    detailContactEmail.textContent = opportunity.contactEmail;
+    detailMessage.textContent = getMessagePlaceholder(opportunity);
+}
+
+function getMessagePlaceholder(opportunity) {
+    return `Hello, ${opportunity.contact.split(" ")[0]}.\nI'm interested in volunteering for the ${opportunity.title} position at ${opportunity.location} on ${opportunity.startDate.toDateString()}.`
 }
 
 const volunteerOpportunities = [];
 const overviewContainer = document.getElementById("overview-scroller");
 const opportunityCounter = document.getElementById("opportunity-counter");
+
+const detailTitle = document.querySelector("#details-container #title"); 
+const detailDescription = document.querySelector("#details-container #description"); 
+const detailLocation = document.querySelector("#details-container #location"); 
+const detailDates = document.querySelector("#details-container #dates"); 
+const detailTime = document.querySelector("#details-container #time"); 
+const detailContactName = document.querySelector("#details-container #contact-name"); 
+const detailContactEmail = document.querySelector("#details-container #contact-email"); 
+const detailMessage = document.querySelector("#details-container #message"); 
 
 populateOpportunitiesFromLocalJson("./data/volunteer-opportunities.json");
