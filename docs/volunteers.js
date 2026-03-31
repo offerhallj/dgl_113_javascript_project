@@ -13,6 +13,27 @@ class VolunteerOpportunity {
         this.#location = location;
     }
 
+    getOverviewElement() {
+        let item = document.createElement("div");
+        item.classList.add("overview-item");
+        let title = document.createElement("p"); 
+        title.classList.add("item-title");
+        title.textContent = this.#title;
+        let location = document.createElement("p");
+        location.classList.add("item-location");
+        location.textContent = this.#location;
+        let button = document.createElement("button");
+        button.classList.add("button");
+        button.textContent = "View Details";
+        button.addEventListener("click", e => showOpportunityDetails(this));
+
+        item.appendChild(title);
+        item.appendChild(location);
+        item.appendChild(button);
+
+        return item;
+    }
+
     get title() { return this.#title; }
     get description() { return this.#description; }
     get startDate() { return this.#startDate; }
@@ -56,12 +77,19 @@ function populateOpportunitiesFromLocalJson(res) {
     
 function displayOpportunities() {
     console.log(volunteerOpportunities.length);
+    overviewContainer.innerHTML = "";
+    opportunityCounter.textContent = volunteerOpportunities.length;
 
     for (let opp of volunteerOpportunities) {
-        console.log(opp.title);
+        overviewContainer.appendChild(opp.getOverviewElement());
     }
 }
 
+function showOpportunityDetails(opportunity) {
+}
+
 const volunteerOpportunities = [];
+const overviewContainer = document.getElementById("overview-container");
+const opportunityCounter = document.getElementById("opportunity-counter");
 
 populateOpportunitiesFromLocalJson("./data/volunteer-opportunities.json");

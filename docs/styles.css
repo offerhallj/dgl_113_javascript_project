@@ -659,7 +659,7 @@ footer span {
 
 .volunteer-page .frame {
     background-color: #e7e7e7;
-    margin-top: 64px;
+    margin-top: 16px;
     border: 1px solid #191822;
     border-radius: 4px;
     display: flex;
@@ -677,7 +677,8 @@ footer span {
 
 #opportunity-counter {
     font-weight: bold;
-    color: green;
+    color: rgb(118, 238, 118);
+    padding-right: 4px;
 }
 
 .volunteer-page .frame .header {
@@ -698,25 +699,26 @@ footer span {
     height: 90%;
 }
 
-.volunteer-page .overview-card {
+.volunteer-page .overview-item {
     max-width: 240px;
     padding: 16px;
     border-bottom: 1px solid #d5d5d5;
 }
 
-.volunteer-page .card-title {
+.volunteer-page .item-title {
     margin: 4px 0;
     font-size: 2.0rem;
 }
 
-.volunteer-page .card-location {
+.volunteer-page .item-location {
     margin: 4px;
     color: #35281f;
     font-size: 1.4rem;
 }
 
-.volunteer-page .overview-card button {
+.volunteer-page .overview-item button {
     font-size: 1.4rem;
+    margin-top: 8px;
     width: 100%;
 }
 
