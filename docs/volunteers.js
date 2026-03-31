@@ -89,7 +89,7 @@ function showOpportunityDetails(opportunity) {
 }
 
 const volunteerOpportunities = [];
-const overviewContainer = document.getElementById("overview-container");
+const overviewContainer = document.getElementById("overview-scroller");
 const opportunityCounter = document.getElementById("opportunity-counter");
 
 populateOpportunitiesFromLocalJson("./data/volunteer-opportunities.json");

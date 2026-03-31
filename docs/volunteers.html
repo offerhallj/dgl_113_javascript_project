@@ -48,7 +48,10 @@
             <div class="content frame">
                 <p class="overview-header"><span id="opportunity-counter">--</span> Opportunities Available</p>
                 <p class="details-header">Details</p>
-                <div id="overview-container">                     
+                <div class="overview-container"> 
+                    <div id="overview-scroller">
+
+                    </div>                    
                 </div>
                 <div id="details-container">
                     <h3 id="title">Stage & Audience Support</h3>
@@ -62,7 +65,17 @@
                     <p class="label">Contact</p>
                     <p id="contact-name">Sherilene Quezada & Michael MacKinnon</p>
                     <p id="contact-email">michael.mackinnon@example.com</p>
-                    <button class="button">Contact</button>
+                    <form>
+                        <fieldset>
+                            <label for="resume">Resume</label>
+                            <input type="file" id="resume">
+                        </fieldset>
+                        <fieldset>
+                            <label for="Message">Message</label>
+                            <textarea rows="8" id="Message"></textarea>
+                        </fieldset>
+                        <button class="button">Contact</button>
+                    </form>
                 </div>
             </div>
         </section>
