@@ -635,13 +635,14 @@ footer span {
 }
 
 /* ===== Volunteers ===== */
-.volunteer-page section {
+.volunteer-page {
     min-height: calc(100vh - 375px);
     background: linear-gradient(#e7e7e7ea, #e7e7e7ff), url("images/music-notation.jpg") no-repeat;
     background-position: 50%;
     background-size: cover;
     color: #46223c;
-    margin: 64px auto;
+    margin: 64px auto 0;
+    padding-bottom: 64px;
 }
 
 .volunteer-page h1 {
@@ -659,7 +660,7 @@ footer span {
 
 .volunteer-page .frame {
     background-color: #e7e7e7;
-    margin-top: 16px;
+    margin-top: 48px;
     border: 1px solid #191822;
     border-radius: 4px;
     display: flex;
@@ -705,12 +706,12 @@ footer span {
     border-bottom: 1px solid #d5d5d5;
 }
 
-.volunteer-page .item-title {
+.volunteer-page .title {
     margin: 4px 0;
     font-size: 2.0rem;
 }
 
-.volunteer-page .item-location {
+.volunteer-page .location {
     margin: 4px;
     color: #35281f;
     font-size: 1.4rem;
@@ -724,6 +725,36 @@ footer span {
 
 .volunteer-page .details {
     flex: 1;
+}
+
+.volunteer-page .details h3 {
+    margin: 0;
+    padding: 0;
+    font-size: 2.4rem;
+    text-align: left;
+    font-family: "Marmelad";
+}
+
+#details-container {
+    padding: 16px;
+}
+
+.volunteer-page .details p {
+    margin: 0;
+}
+
+.volunteer-page .details .label {
+    font-size: 1.4rem;
+    margin-top: 16px;
+    margin-bottom: 4px;
+}
+
+.volunteer-page .details p:not(.label) {
+    padding-left: 4px;
+}
+
+.volunteer-page .details .button {
+    margin-top: 16px;
 }
 
 /* I've added in this breakpoint to easy the transition between the mobile version and the desktop version */

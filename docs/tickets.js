@@ -11,7 +11,7 @@ const TicketTypes = Object.freeze({
   Adult: { name: "Adult", price: 5.00, ageRange: [18, 54] },
   Child: { name: "Child", price: 1.50, ageRange: [0, 5] },
   Senior: { name: "Senior", price: 3.00, ageRange: [55, -1] },
-  Student: { name: "Student", price: 2.50, ageRange: [5, 17]  },
+  Student: { name: "Student", price: 2.50, ageRange: [5, 17]  }
 });
 
 class Ticket {

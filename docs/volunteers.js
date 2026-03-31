@@ -17,10 +17,10 @@ class VolunteerOpportunity {
         let item = document.createElement("div");
         item.classList.add("overview-item");
         let title = document.createElement("p"); 
-        title.classList.add("item-title");
+        title.classList.add("title");
         title.textContent = this.#title;
         let location = document.createElement("p");
-        location.classList.add("item-location");
+        location.classList.add("location");
         location.textContent = this.#location;
         let button = document.createElement("button");
         button.classList.add("button");
@@ -71,12 +71,12 @@ function populateOpportunitiesFromLocalJson(res) {
                 volunteerOpportunities.push(oppInstance);
             }
  
-            displayOpportunities();
+            displayOpportunityOverview();
         });
 }
-    
-function displayOpportunities() {
-    console.log(volunteerOpportunities.length);
+ 
+/** Draw overview items for each volunteer opportunity in the list */
+function displayOpportunityOverview() {
     overviewContainer.innerHTML = "";
     opportunityCounter.textContent = volunteerOpportunities.length;
 
