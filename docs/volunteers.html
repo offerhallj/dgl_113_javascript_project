@@ -65,7 +65,8 @@
                     <p class="label">Contact</p>
                     <p id="contact-name">--</p>
                     <p id="contact-email">--</p>
-                    <form action="javascript: alert('Thank you for your interest!')" method="post">
+                    <form action="javascript: applyForPosition()" method="post">
+                        <small class="hidden">You have already submitted an application for this position!</small>
                         <fieldset>
                             <label class="required" for="name">Name</label>
                             <input type="text" id="name" required>
@@ -80,7 +81,7 @@
                             <label for="resume">Resume</label>
                             <input type="file" id="resume">
                         </fieldset>
-                        <button type="submit">Apply</button>
+                        <button id="apply-button" type="submit" value="">Apply</button>
                     </form>
                 </div>
             </div>

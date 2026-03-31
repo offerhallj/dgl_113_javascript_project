@@ -54,8 +54,14 @@ class VolunteerOpportunity {
         return this.#element;
     }
 
-    /** Unhighlights the active element, highlight the selected element, and show the opportunity details of the selected element*/
+    // I had initially written this function to use "this" instead of having the "opportunity" parameter, 
+    // but I kept getting an error that "this.setHighlight" was not a function. Eventually I realized that 
+    // the event listener in the constructor was setting "this" to the button rather than the instance of the class,
+    // so I'm feeding in the instance explicitly to fix that
+    /** Select an instance of VolunteerOpportunity and display its details */
     selectElement(opportunity) {
+        // console.log(this);
+
         if (VolunteerOpportunity.#activeElement != null) 
             VolunteerOpportunity.#activeElement.setHighlight(false);
         
@@ -115,7 +121,8 @@ function populateOpportunitiesFromLocalJson(res) {
             }
  
             displayOpportunityOverview();
-            showOpportunityDetails(volunteerOpportunities[0]);
+            let initialOpp = volunteerOpportunities[0]
+            initialOpp.selectElement(initialOpp);
         });
 }
  
@@ -139,6 +146,12 @@ function showOpportunityDetails(opportunity) {
     detailContactName.textContent = opportunity.contact;
     detailContactEmail.textContent = opportunity.contactEmail;
     detailMessage.textContent = getMessagePlaceholder(opportunity);
+    applyButton.setAttribute("value", opportunity.jobID);
+
+    // if we have submitted an application for this position, how a warning to indicate it
+    // otherwise, ensure the warning is hidden
+    if (applicationsSent.indexOf(opportunity.jobID) < 0) alreadyAppliedMessage.classList.add("hidden");
+    else  alreadyAppliedMessage.classList.remove("hidden");
 }
 
 /** Get placeholder text for the current opportunity to fill the message textarea */
@@ -146,10 +159,28 @@ function getMessagePlaceholder(opportunity) {
     return `Hello, ${opportunity.contact.split(" ")[0]}.\nI'm interested in volunteering for the ${opportunity.title} position at ${opportunity.location} on ${opportunity.startDate.toDateString()}.`
 }
 
+/** In local storage, flag that the position has been applied for */
+function applyForPosition() {
+    console.log('here');
+    const jobID = applyButton.getAttribute("value");
+    if (applicationsSent.indexOf(jobID) >= 0) return;
+    applicationsSent.push(jobID);
+    localStorage.setItem(APPLICATION_KEY, applicationsSent.toString());
+}
+
+const APPLICATION_KEY = "applications";
+
+/** All available Volunteer Opportunities */
 const volunteerOpportunities = [];
+
+/** A list of jobIDs for Volunteer Opportunities which have been applied for */
+let applicationsSent = [];
+
 const overviewContainer = document.getElementById("overview-scroller");
 const opportunityCounter = document.getElementById("opportunity-counter");
 
+// I'm sure this isn't best practice, but I got lazy with my id names and didn't want to change the html and css, 
+// so I just used a query selector to target the correct instances
 const detailTitle = document.querySelector("#details-container #title"); 
 const detailDescription = document.querySelector("#details-container #description"); 
 const detailLocation = document.querySelector("#details-container #location"); 
@@ -158,7 +189,12 @@ const detailTime = document.querySelector("#details-container #time");
 const detailContactName = document.querySelector("#details-container #contact-name"); 
 const detailContactEmail = document.querySelector("#details-container #contact-email"); 
 const detailMessage = document.querySelector("#details-container #message"); 
+const alreadyAppliedMessage = document.querySelector("#details-container form small"); 
+const applyButton = document.getElementById("apply-button");
 
 document.addEventListener("DOMContentLoaded", () => {
+    let applications = localStorage.getItem(APPLICATION_KEY);
+    if (applications != null) applicationsSent = applications.split(",");
     populateOpportunitiesFromLocalJson("./data/volunteer-opportunities.json");
 })
+

@@ -710,7 +710,6 @@ https://www.reddit.com/r/css/comments/15qu1ml/restrict_childs_height_to_parents_
 }
 
 .volunteer-page .overview-item {
-    max-width: 240px;
     padding: 16px;
     border-bottom: 1px solid #d5d5d5;
 }
@@ -791,6 +790,11 @@ https://www.reddit.com/r/css/comments/15qu1ml/restrict_childs_height_to_parents_
 .highlight {
     background-color: white;
 }
+
+.volunteer-page form small {
+    color: red;
+}
+
 
 
 /* I've added in this breakpoint to easy the transition between the mobile version and the desktop version */
