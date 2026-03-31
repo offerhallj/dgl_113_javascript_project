@@ -652,10 +652,77 @@ footer span {
     text-align: center;
 }
 
-.volunteer-page .content {
+.volunteer-page .header-container * {
     max-width: 720px;
+    margin: auto;
 }
 
+.volunteer-page .frame {
+    background-color: #e7e7e7;
+    margin-top: 64px;
+    border: 1px solid #191822;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+}
+
+.sidebar > p:first-child {
+    padding: 0 16px;
+}
+
+.volunteer-page .details {
+    border-left: 1px solid #191822;
+}
+
+#opportunity-counter {
+    font-weight: bold;
+    color: green;
+}
+
+.volunteer-page .frame .header {
+    background-color: #35281f;
+    box-shadow: 0 2px 5px #35281f;
+    color: #e7e7e7;
+    padding: 16px;
+    margin: 0;
+}
+
+.volunteer-page .frame {
+    max-height: 50vh;
+    overflow: hidden;
+}
+
+.volunteer-page #overview-container {
+    overflow-y: scroll;
+    height: 90%;
+}
+
+.volunteer-page .overview-card {
+    max-width: 240px;
+    padding: 16px;
+    border-bottom: 1px solid #d5d5d5;
+}
+
+.volunteer-page .card-title {
+    margin: 4px 0;
+    font-size: 2.0rem;
+}
+
+.volunteer-page .card-location {
+    margin: 4px;
+    color: #35281f;
+    font-size: 1.4rem;
+}
+
+.volunteer-page .overview-card button {
+    font-size: 1.4rem;
+    width: 100%;
+}
+
+.volunteer-page .details {
+    flex: 1;
+}
 
 /* I've added in this breakpoint to easy the transition between the mobile version and the desktop version */
 /* ===== Desktop Styling ===== */
