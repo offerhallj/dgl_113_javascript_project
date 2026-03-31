@@ -1,7 +1,9 @@
 class VolunteerOpportunity {
     #title; #description; #startDate; #endDate; #startTime; #endTime; #contact; #contactEmail; #location;
+    #jobID;
 
-    constructor(title, description, startDate, endDate, startTime, endTime, contact, contactEmail, location) {
+    constructor(jobID, title, description, startDate, endDate, startTime, endTime, contact, contactEmail, location) {
+        this.#jobID = jobID;
         this.#title = title;
         this.#description = description;
         this.#startDate = startDate;
@@ -57,6 +59,7 @@ function populateOpportunitiesFromLocalJson(res) {
                     // I used AI to generate the json file to populate the volunteer opportunities
                     // and it added "for {location}" to the title for each opporunitiy
                     // so this is just to remove that part without having to reprompt the ai
+                    opportunity.jobID,
                     opportunity.title.split(" for ")[0],
                     opportunity.description,
                     opportunity.startDate,

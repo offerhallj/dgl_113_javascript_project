@@ -1,6 +1,7 @@
 {
   "volunteerOpportunities": [
     {
+      "jobID": "12gfes",
       "title": "Stage & Audience Support for Isfeld Choir",
       "description": "Assist with stage transitions, choir setup, and audience ushering for the Isfeld performance.",
       "startDate": "2025-11-17",
@@ -12,6 +13,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "94pdiir",
       "title": "Backstage Coordination for Highland Choir",
       "description": "Support backstage coordination and help guide the Highland choir to warm‑up and stage areas.",
       "startDate": "2025-11-17",
@@ -23,6 +25,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "90soeiu",
       "title": "Equipment & Timing Support for Cedar Middle School Choir",
       "description": "Assist with equipment setup and timing support for Cedar High Middle School’s performance.",
       "startDate": "2025-11-17",
@@ -34,6 +37,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "03osope",
       "title": "Stage Flow Assistance for Bella Voce Choir",
       "description": "Help with stage flow, choir movement, and audience seating for Bella Voce.",
       "startDate": "2025-11-17",
@@ -45,6 +49,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "82aspodje",
       "title": "Backstage Support for Belmont Concert Choir",
       "description": "Provide backstage assistance and support adjudicator materials for Belmont Concert Choir.",
       "startDate": "2025-11-17",
@@ -56,6 +61,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "13aosidje",
       "title": "Jazz Ensemble Setup for Jazz Wave",
       "description": "Assist with jazz ensemble setup, microphones, and stage transitions.",
       "startDate": "2025-11-17",
@@ -67,6 +73,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "76aisod",
       "title": "Performer Check‑In & Backstage Support for EMCS Choir",
       "description": "Help with performer check‑in and backstage coordination for EMCS.",
       "startDate": "2025-11-17",
@@ -78,6 +85,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "374aoide",
       "title": "Stage Management Support for Royal Bay Choir",
       "description": "Assist with stage management and timing for Royal Bay’s performance.",
       "startDate": "2025-11-17",
@@ -90,6 +98,7 @@
     },
 
     {
+      "jobID": "85aspdoae",
       "title": "Band Setup & Stage Support for EMCS Concert Band",
       "description": "Assist with band setup, percussion placement, and stage transitions.",
       "startDate": "2025-11-18",
@@ -101,6 +110,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "127aosidaoe",
       "title": "Warm‑Up Room & Equipment Support for Belmont Jr. Band",
       "description": "Support warm‑up room flow and help move band equipment on and off stage.",
       "startDate": "2025-11-18",
@@ -112,6 +122,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "458asdoa",
       "title": "Percussion & Adjudicator Support for NDSS Senior Band",
       "description": "Assist with percussion setup and adjudicator material handling.",
       "startDate": "2025-11-18",
@@ -123,6 +134,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "aso812923",
       "title": "Stage Reset & Student Movement Support for NDSS Junior Band",
       "description": "Help with stage resets and student movement between warm‑up and performance spaces.",
       "startDate": "2025-11-18",
@@ -134,6 +146,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "asad8ae98ae",
       "title": "Equipment Logistics for Belmont Sr. Concert Band",
       "description": "Assist with equipment logistics and backstage coordination.",
       "startDate": "2025-11-18",
@@ -145,6 +158,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "1982huash",
       "title": "Warm‑Up & Stage Transition Support for Royal Bay 9/10 Band",
       "description": "Support stage transitions and help manage warm‑up room timing.",
       "startDate": "2025-11-18",
@@ -156,6 +170,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "1293ausiudae",
       "title": "Equipment Placement & Backstage Flow for Highland Sr. Band",
       "description": "Assist with equipment placement and backstage flow.",
       "startDate": "2025-11-18",
@@ -167,6 +182,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "as7f87e",
       "title": "Stage Reset & Adjudicator Support for Royal Bay Sr. Band",
       "description": "Help with stage resets and support adjudicator needs.",
       "startDate": "2025-11-18",
@@ -179,6 +195,7 @@
     },
 
     {
+      "jobID": "as827ad",
       "title": "Band Setup & Timing Support for Mark Isfeld Sr. Band",
       "description": "Assist with band setup and timing for the Mark Isfeld senior ensemble.",
       "startDate": "2025-11-19",
@@ -190,6 +207,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "af89e7",
       "title": "Equipment Movement Support for GP Vanier Jr. Band",
       "description": "Support junior band equipment movement and backstage coordination.",
       "startDate": "2025-11-19",
@@ -201,6 +219,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "908auf",
       "title": "Stage Transition Support for Highland Jr. Band",
       "description": "Assist with stage transitions and warm‑up room timing.",
       "startDate": "2025-11-19",
@@ -212,6 +231,7 @@
       "location": "Sid Williams Theatre"
     },
     {
+      "jobID": "sii98e",
       "title": "Senior Band Setup & Backstage Support for GP Vanier",
       "description": "Help with senior band setup, percussion placement, and backstage flow.",
       "startDate": "2025-11-19",
