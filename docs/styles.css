@@ -788,6 +788,10 @@ https://www.reddit.com/r/css/comments/15qu1ml/restrict_childs_height_to_parents_
     background-color: initial;
 }
 
+.highlight {
+    background-color: white;
+}
+
 
 /* I've added in this breakpoint to easy the transition between the mobile version and the desktop version */
 /* ===== Desktop Styling ===== */

@@ -1,6 +1,9 @@
 class VolunteerOpportunity {
-    #title; #description; #startDate; #endDate; #startTime; #endTime; #contact; #contactEmail; #location;
-    #jobID;
+    #title; #description; #startDate; #endDate; #startTime; #endTime; #contact; #contactEmail; #location; #jobID;
+    
+    // #activeElement is used to keep track of which element is highlighted in the UI so that I can unhighlight it when a new element is selected
+    static #activeElement = null;
+    #element = null;
 
     constructor(jobID, title, description, startDate, endDate, startTime, endTime, contact, contactEmail, location) {
         this.#jobID = jobID;
@@ -13,9 +16,11 @@ class VolunteerOpportunity {
         this.#contact = contact;
         this.#contactEmail = contactEmail;
         this.#location = location;
+        this.#element = this.createOverviewElement(); 
     }
 
-    getOverviewElement() {
+    /** Create and return the overviewElement for this opportunity */
+    createOverviewElement() {
         let item = document.createElement("div");
         item.classList.add("overview-item");
         let title = document.createElement("p"); 
@@ -27,15 +32,39 @@ class VolunteerOpportunity {
         let button = document.createElement("button");
         button.classList.add("button");
         button.textContent = "View Details";
-        button.addEventListener("click", e => showOpportunityDetails(this));
+
+        // button.addEventListener("click", this.selectElement);
+        button.addEventListener("click", () => this.selectElement(this));
 
         item.appendChild(title);
         item.appendChild(location);
         item.appendChild(button);
-
         return item;
     }
 
+    /** Set whether the ui element has the highlight class applied */
+    setHighlight(value) {
+        if (this.#element == null) return;
+        if (value) this.#element.classList.add("highlight");
+        else this.#element.classList.remove("highlight");
+    }
+
+    /** Get the html overview element to display this opportunity in the overview sidebar */
+    getOverviewElement() {
+        return this.#element;
+    }
+
+    /** Unhighlights the active element, highlight the selected element, and show the opportunity details of the selected element*/
+    selectElement(opportunity) {
+        if (VolunteerOpportunity.#activeElement != null) 
+            VolunteerOpportunity.#activeElement.setHighlight(false);
+        
+        VolunteerOpportunity.#activeElement = opportunity;
+        opportunity.setHighlight(true);
+        showOpportunityDetails(opportunity)
+    }
+
+    /** Get a string range for the start and end dates to display in the details window */
     get dateRange() {
         if (this.#startDate.toDateString() == this.#endDate.toDateString()) return this.#startDate.toDateString();
         else return `${this.#startDate.toDateString()} - ${this.#endDate.toDateString()}`
@@ -55,6 +84,7 @@ class VolunteerOpportunity {
     get contact() { return this.#contact; }
     get contactEmail() { return this.#contactEmail; }
     get location() { return this.#location; }
+    get jobID() { return this.#jobID; }
 }
 
 /** Populate the volunteerOpportunities list with the values of a local json file */
@@ -85,6 +115,7 @@ function populateOpportunitiesFromLocalJson(res) {
             }
  
             displayOpportunityOverview();
+            showOpportunityDetails(volunteerOpportunities[0]);
         });
 }
  
@@ -98,6 +129,7 @@ function displayOpportunityOverview() {
     }
 }
 
+/** Display the details of the currently selected opportunity in the details container */
 function showOpportunityDetails(opportunity) {
     detailTitle.textContent = opportunity.title;
     detailDescription.textContent = opportunity.description;
@@ -109,6 +141,7 @@ function showOpportunityDetails(opportunity) {
     detailMessage.textContent = getMessagePlaceholder(opportunity);
 }
 
+/** Get placeholder text for the current opportunity to fill the message textarea */
 function getMessagePlaceholder(opportunity) {
     return `Hello, ${opportunity.contact.split(" ")[0]}.\nI'm interested in volunteering for the ${opportunity.title} position at ${opportunity.location} on ${opportunity.startDate.toDateString()}.`
 }
@@ -126,4 +159,6 @@ const detailContactName = document.querySelector("#details-container #contact-na
 const detailContactEmail = document.querySelector("#details-container #contact-email"); 
 const detailMessage = document.querySelector("#details-container #message"); 
 
-populateOpportunitiesFromLocalJson("./data/volunteer-opportunities.json");
+document.addEventListener("DOMContentLoaded", () => {
+    populateOpportunitiesFromLocalJson("./data/volunteer-opportunities.json");
+})
