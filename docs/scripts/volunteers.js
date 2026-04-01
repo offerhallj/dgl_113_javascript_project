@@ -163,7 +163,7 @@ function showOpportunityDetails(opportunity) {
     detailMessage.textContent = getMessagePlaceholder(opportunity);
     applyButton.setAttribute("value", opportunity.jobID);
 
-    // if we have submitted an application for this position, how a warning to indicate it
+    // if we have submitted an application for this position, show a warning to indicate it
     // otherwise, ensure the warning is hidden
     if (applicationsSent.indexOf(opportunity.jobID) < 0) alreadyAppliedMessage.classList.add("hidden");
     else  alreadyAppliedMessage.classList.remove("hidden");
