@@ -176,7 +176,8 @@ function getMessagePlaceholder(opportunity) {
 
 /** In local storage, flag that the position has been applied for */
 function applyForPosition() {
-    console.log('here');
+    alert("Thank you for your application!");
+    alreadyAppliedMessage.classList.remove("hidden");
     const jobID = applyButton.getAttribute("value");
     if (applicationsSent.indexOf(jobID) >= 0) return;
     applicationsSent.push(jobID);
